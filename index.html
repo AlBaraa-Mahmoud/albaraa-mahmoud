@@ -343,6 +343,19 @@
   .nw-game-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
   .nw-game-meta span { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.7rem; }
   @media (max-width: 640px) { .nw-card.nw-game { flex-direction: column; } .nw-game-visual { flex: none; min-height: 170px; border-right: 0; border-bottom: 1px solid var(--border); } .nw-game .work-info { padding: 1.1rem; } .nw-game .work-desc { display: block; } }
+  .nw-mystery { overflow: hidden; background: #08090b; justify-content: space-between; }
+  .nw-mystery::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(40% 35% at 30% 35%, var(--blob, #ff5e1a) 0%, transparent 70%), radial-gradient(45% 40% at 70% 70%, var(--blob2, #5b3cff) 0%, transparent 70%); filter: blur(28px); opacity: 0.75; animation: nwDrift 9s ease-in-out infinite alternate; }
+  .nw-mystery::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0 2px, rgba(0,0,0,0) 2px 4px), linear-gradient(180deg, rgba(8,9,11,0.15) 0%, rgba(8,9,11,0.85) 100%); pointer-events: none; }
+  .nw-mystery > * { position: relative; z-index: 1; }
+  .nw-mystery .nw-poster-tag { display: flex; align-items: center; gap: 0.45rem; }
+  .nw-mystery .nw-poster-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: nwBlink 1.4s steps(2, start) infinite; }
+  .nw-redact { display: flex; flex-direction: column; gap: 0.4rem; }
+  .nw-redact span { display: block; height: 0.8rem; background: rgba(242,242,243,0.92); border-radius: 2px; }
+  .nw-redact span:nth-child(2) { width: 58%; }
+  .nw-reveal { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 0.6rem; }
+  @keyframes nwDrift { 0% { transform: translate(-6%, -4%) scale(1); } 100% { transform: translate(6%, 5%) scale(1.15); } }
+  @keyframes nwBlink { to { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .nw-mystery::before, .nw-mystery .nw-poster-tag::before { animation: none; } }
   @media (max-width: 1100px) { .nw-grid { grid-template-columns: repeat(4, 1fr); } .nw-card.nw-wide { grid-column: span 4; } .nw-card.nw-wide .video-wrap { aspect-ratio: 16/9; flex: none; min-height: 0; } }
   @media (max-width: 640px) { .nw-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .nw-card.nw-wide { grid-column: span 2; } .nw-poster-title { font-size: 0.95rem; } .nw-card .work-desc { display: none; } }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
@@ -753,7 +766,7 @@ window.scrollTo(0, 0);
     </div>
     <div class="nw-card">
       <div class="video-wrap">
-        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Animation</span><span class="nw-poster-title">Travel Raffle</span></div>
+        <div class="nw-poster nw-mystery" style="--blob:#ff5e1a;--blob2:#00b3a4" aria-hidden="true"><span class="nw-poster-tag">File 01 · AI Animation</span><div><div class="nw-redact"><span></span><span></span></div><div class="nw-reveal">Press play to reveal</div></div></div>
         <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
         <template class="video-embed-src">https://drive.google.com/file/d/1rhM1J_WE98ARQvgdzCkMCZKul0dcT6gY/preview</template>
       </div>
@@ -765,7 +778,7 @@ window.scrollTo(0, 0);
     </div>
     <div class="nw-card">
       <div class="video-wrap">
-        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Automotive</span><span class="nw-poster-title">Jetour</span></div>
+        <div class="nw-poster nw-mystery" style="--blob:#ff5e1a;--blob2:#3a6dff" aria-hidden="true"><span class="nw-poster-tag">File 02 · AI Automotive</span><div><div class="nw-redact"><span></span><span></span></div><div class="nw-reveal">Press play to reveal</div></div></div>
         <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
         <template class="video-embed-src">https://drive.google.com/file/d/19mBnMmCYtnYdSCJxs834-2APRgPwJx4r/preview</template>
       </div>
@@ -777,7 +790,7 @@ window.scrollTo(0, 0);
     </div>
     <div class="nw-card">
       <div class="video-wrap">
-        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Ad · Arabic</span><span class="nw-poster-title">Mool</span></div>
+        <div class="nw-poster nw-mystery" style="--blob:#ff5e1a;--blob2:#2fbf71" aria-hidden="true"><span class="nw-poster-tag">File 03 · AI Ad · Arabic</span><div><div class="nw-redact"><span></span><span></span></div><div class="nw-reveal">Press play to reveal</div></div></div>
         <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
         <template class="video-embed-src">https://drive.google.com/file/d/11VqEEWAdA_4nJoS7WORYYUIczvxNqBYy/preview</template>
       </div>
@@ -789,7 +802,7 @@ window.scrollTo(0, 0);
     </div>
     <div class="nw-card">
       <div class="video-wrap">
-        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Cinematic</span><span class="nw-poster-title">Cinematic Animation</span></div>
+        <div class="nw-poster nw-mystery" style="--blob:#ff5e1a;--blob2:#8a3cff" aria-hidden="true"><span class="nw-poster-tag">File 04 · AI Cinematic</span><div><div class="nw-redact"><span></span><span></span></div><div class="nw-reveal">Press play to reveal</div></div></div>
         <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
         <template class="video-embed-src">https://drive.google.com/file/d/1MrOGMlm6I_JyY1XzO_53vsyL5g4ghpes/preview</template>
       </div>
