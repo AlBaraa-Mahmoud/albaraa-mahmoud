@@ -17,8 +17,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0c0d10">
 <meta name="google-site-verification" content="23s8JRS8vwgurHsMVJ-cm5zwba0JCdTBC86bJhaqujw">
-<meta name="description" content="AlBaraa Mahmoud — Senior Motion Designer & Video Producer with 7+ years of experience. Motion graphics, 2D/3D animation, UGC & CTV performance ads, brand films, and video editing services for global brands and agencies.">
-<meta name="keywords" content="motion designer, motion graphics, video producer, motion graphics services, video editing services, after effects, cinema 4D, animation, Cairo, Egypt, remote, UGC ads, CTV, performance marketing, brand films, Lottie animation">
+<meta name="description" content="AlBaraa Mahmoud — Senior Motion Designer & Video Producer with 7+ years of experience. Motion graphics, 2D/3D animation, UGC & CTV performance ads, brand films, AI video production, and game development for global brands and agencies.">
+<meta name="keywords" content="motion designer, motion graphics, video producer, motion graphics services, video editing services, after effects, cinema 4D, animation, Cairo, Egypt, remote, UGC ads, CTV, performance marketing, brand films, Lottie animation, AI video, AI generated ads, game development, game art, game trailers">
 <meta name="author" content="AlBaraa Mahmoud">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://albaraa-mahmoud.com">
@@ -56,7 +56,7 @@
     "https://www.behance.net/albaraa-mahmoud",
     "https://github.com/AlBaraa-Mahmoud"
   ],
-  "knowsAbout": ["Motion Graphics", "2D/3D Animation", "Video Production", "After Effects", "Cinema 4D", "UGC Ads", "CTV Creatives"],
+  "knowsAbout": ["Motion Graphics", "2D/3D Animation", "Video Production", "After Effects", "Cinema 4D", "UGC Ads", "CTV Creatives", "AI Video Production", "Game Development", "Game Art"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Motion Design & Video Production Services",
@@ -319,6 +319,21 @@
      itself is narrower. On mobile (grid collapses to one 1fr column) that let this
      row's text column stay content-wide instead of the actual column width,
      pushing paragraphs off the right edge of the screen. */
+  .nw-intro { max-width: 640px; margin-bottom: 2.5rem; }
+  .nw-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .nw-grid > * { min-width: 0; }
+  .nw-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+  .nw-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .nw-card .video-wrap { padding-bottom: 0; height: auto; aspect-ratio: 9/16; }
+  .nw-card.nw-wide { grid-column: span 2; }
+  .nw-card.nw-wide .video-wrap { aspect-ratio: auto; flex: 1 1 auto; min-height: 220px; }
+  .nw-card .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .nw-poster { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1rem; background: radial-gradient(120% 80% at 20% 0%, rgba(255,94,26,0.28) 0%, rgba(255,94,26,0) 60%), linear-gradient(180deg, #1b1c21 0%, #0c0d10 100%); }
+  .nw-poster-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; }
+  .nw-poster-title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--text); }
+  .nw-card .work-info { padding: 1rem 1.1rem 1.2rem; }
+  @media (max-width: 1100px) { .nw-grid { grid-template-columns: repeat(4, 1fr); } .nw-card.nw-wide { grid-column: span 4; } .nw-card.nw-wide .video-wrap { aspect-ratio: 16/9; flex: none; min-height: 0; } }
+  @media (max-width: 640px) { .nw-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .nw-card.nw-wide { grid-column: span 2; } .nw-poster-title { font-size: 0.95rem; } .nw-card .work-desc { display: none; } }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
   .about-grid > * { min-width: 0; }
   .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2rem; }
@@ -493,7 +508,7 @@ window.scrollTo(0, 0);
     <div class="hero-content">
       <div class="hero-tag">Senior Motion Designer & Video Producer</div>
       <h1 class="hero-name">AlBaraa<br><span>Mahmoud</span></h1>
-      <p class="hero-sub">7+ years crafting motion graphics, animation, and performance-driven video content for global brands and digital campaigns.</p>
+      <p class="hero-sub">7+ years crafting motion graphics, animation, and performance-driven video for global brands. Now also building games and AI-made films.</p>
       <div class="hero-fan" aria-hidden="true">
         <div class="hero-fan-card" style="transform: translateY(17px) rotate(-10deg); z-index:6;"><img src="images/work/work-1.jpg" alt="" loading="lazy"></div>
         <div class="hero-fan-card" style="transform: translateY(6px) rotate(-6deg); z-index:5; margin-left:-27px;"><img src="images/work/work-2.jpg" alt="" loading="lazy"></div>
@@ -520,6 +535,9 @@ window.scrollTo(0, 0);
     <span class="marquee-item">Lottie</span>
     <span class="marquee-item">Adobe Firefly</span>
     <span class="marquee-item">Runway AI</span>
+    <span class="marquee-item">Kling AI</span>
+    <span class="marquee-item">AI Video</span>
+    <span class="marquee-item">Game Development</span>
     <span class="marquee-item">Motion Graphics</span>
     <span class="marquee-item">2D/3D Animation</span>
     <span class="marquee-item">CTV Creatives</span>
@@ -532,6 +550,9 @@ window.scrollTo(0, 0);
     <span class="marquee-item">Lottie</span>
     <span class="marquee-item">Adobe Firefly</span>
     <span class="marquee-item">Runway AI</span>
+    <span class="marquee-item">Kling AI</span>
+    <span class="marquee-item">AI Video</span>
+    <span class="marquee-item">Game Development</span>
     <span class="marquee-item">Motion Graphics</span>
     <span class="marquee-item">2D/3D Animation</span>
     <span class="marquee-item">CTV Creatives</span>
@@ -691,7 +712,74 @@ window.scrollTo(0, 0);
   </div>
 </section>
 
-<section id="about" data-page-index="3" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="new-work" data-page-index="3" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+  <div class="section-label">New: Games &amp; AI</div>
+  <h2 class="section-title reveal">Now building games<br>and AI-made films.</h2>
+  <p class="about-text nw-intro" style="color: var(--muted);">Alongside client motion work, I now develop games and direct AI-generated video from first prompt to final cut, using Kling, Runway, Firefly and Higgsfield, finished in After Effects and Premiere.</p>
+  <div class="nw-grid reveal-stagger">
+    <div class="nw-card nw-wide">
+      <div class="video-wrap" data-local-video="media/signal-form.mp4">
+        <img class="video-thumb" src="images/work/signal-form.jpg" alt="SIGNAL / FORM motion study opening frame" loading="lazy" width="1280" height="720">
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-assisted · Code-driven motion</div>
+        <div class="work-title">SIGNAL / FORM</div>
+        <div class="work-desc">An original motion study rendered entirely from code: kinetic type, an orbital field, and a data-led finish. <a href="https://github.com/AlBaraa-Mahmoud/signal-form-motion-study" target="_blank" rel="noopener" style="color: var(--accent);">Source on GitHub</a></div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Animation</span><span class="nw-poster-title">Travel Raffle</span></div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/1rhM1J_WE98ARQvgdzCkMCZKul0dcT6gY/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-generated animation</div>
+        <div class="work-title">Travel Raffle</div>
+        <div class="work-desc">Fully AI-assisted visuals, directed and edited end-to-end for a travel promo campaign.</div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Automotive</span><span class="nw-poster-title">Jetour</span></div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/19mBnMmCYtnYdSCJxs834-2APRgPwJx4r/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-generated automotive ad</div>
+        <div class="work-title">Jetour</div>
+        <div class="work-desc">AI-generated car visuals, directed and cut into a polished short-form ad.</div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Ad · Arabic</span><span class="nw-poster-title">Mool</span></div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/11VqEEWAdA_4nJoS7WORYYUIczvxNqBYy/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-generated fintech ad</div>
+        <div class="work-title">Mool</div>
+        <div class="work-desc">A short Arabic ad for a money-planning app, made with AI visuals and voice.</div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="nw-poster" aria-hidden="true"><span class="nw-poster-tag">AI Cinematic</span><span class="nw-poster-title">Cinematic Animation</span></div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/1MrOGMlm6I_JyY1XzO_53vsyL5g4ghpes/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI cinematic animation</div>
+        <div class="work-title">Cinematic Animation</div>
+        <div class="work-desc">A vertical cinematic piece built from AI-generated shots and finished in post.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-page-index="4" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <div class="section-label">About</div>
   <div class="about-grid">
     <div>
@@ -734,7 +822,7 @@ window.scrollTo(0, 0);
   </div>
 </section>
 
-<section id="services" data-page-index="4" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="services" data-page-index="5" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <div class="section-label">Services</div>
   <h2 class="section-title reveal" style="margin-bottom:1rem;">What I can make for you.</h2>
   <p class="about-text" style="max-width:600px; margin-bottom:0;">Motion design and video production services for agencies, brands, and startups — from concept to final delivery.</p>
@@ -771,10 +859,25 @@ window.scrollTo(0, 0);
       <div class="service-title">App Promo & Product Launch</div>
       <div class="service-desc">Launch videos and app promo campaigns that turn a product into a story.</div>
     </button>
+    <button type="button" class="service-item" onclick="selectService('AI Video Production')">
+      <span class="service-num">07</span>
+      <div class="service-title">AI Video Production</div>
+      <div class="service-desc">AI-generated ads and films directed end-to-end with Kling, Runway, Firefly, and Higgsfield, then finished by hand.</div>
+    </button>
+    <button type="button" class="service-item" onclick="selectService('Game Trailers & Game Art')">
+      <span class="service-num">08</span>
+      <div class="service-title">Game Trailers & Game Art</div>
+      <div class="service-desc">Trailers, store assets, and in-game motion from a designer who also builds games.</div>
+    </button>
+    <button type="button" class="service-item" onclick="selectService('Game Development')">
+      <span class="service-num">09</span>
+      <div class="service-title">Game Development</div>
+      <div class="service-desc">Game prototypes and builds with motion, feel, and polish designed in from the start.</div>
+    </button>
   </div>
 </section>
 
-<section id="experience" data-page-index="5" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="experience" data-page-index="6" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <h2 class="section-label reveal" style="font-weight:400;">Experience</h2>
   <div class="exp-list reveal-stagger">
     <div class="exp-item">
@@ -828,7 +931,7 @@ window.scrollTo(0, 0);
   </div>
 </section>
 
-<section id="contact" data-page-index="6" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="contact" data-page-index="7" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <div class="section-label">Contact</div>
   <div class="contact-inner">
     <div>
@@ -920,8 +1023,9 @@ window.scrollTo(0, 0);
 (function(){
   document.querySelectorAll('.video-wrap').forEach(function(wrap){
     var tmpl = wrap.querySelector('.video-embed-src');
-    if(!tmpl) return;
-    var src = (tmpl.content ? tmpl.content.textContent : tmpl.textContent).trim();
+    var localSrc = wrap.getAttribute('data-local-video');
+    if(!tmpl && !localSrc) return;
+    var src = localSrc || (tmpl.content ? tmpl.content.textContent : tmpl.textContent).trim();
     var titleEl = wrap.parentElement.querySelector('.work-title');
     var title = titleEl ? titleEl.textContent.trim() : 'Video';
     var originalHTML = wrap.innerHTML;
@@ -929,6 +1033,16 @@ window.scrollTo(0, 0);
     wrap.setAttribute('tabindex', '0');
     wrap.setAttribute('aria-label', 'Play video: ' + title);
     function play(){
+      if(wrap.classList.contains('is-playing')) return;
+      if(localSrc){
+        var vid = document.createElement('video');
+        vid.src = src; vid.controls = true; vid.autoplay = true; vid.muted = true; vid.playsInline = true; vid.loop = true;
+        vid.setAttribute('aria-label', title);
+        wrap.innerHTML = '';
+        wrap.appendChild(vid);
+        wrap.classList.add('is-playing');
+        return;
+      }
       var iframe = document.createElement('iframe');
       iframe.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1';
       iframe.title = title;
