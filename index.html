@@ -332,6 +332,17 @@
   .nw-poster-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; }
   .nw-poster-title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--text); }
   .nw-card .work-info { padding: 1rem 1.1rem 1.2rem; }
+  .nw-card.nw-game { grid-column: 1 / -1; flex-direction: row; }
+  .nw-game-visual { position: relative; flex: 0 0 42%; min-height: 240px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 10px, rgba(255,255,255,0) 10px 20px), radial-gradient(90% 120% at 0% 100%, rgba(255,94,26,0.32) 0%, rgba(255,94,26,0) 60%), linear-gradient(180deg, #16171c 0%, #0a0b0d 100%); border-right: 1px solid var(--border); }
+  .nw-game-redact { display: flex; flex-direction: column; gap: 0.55rem; }
+  .nw-game-redact span { display: block; height: 1.6rem; background: var(--text); border-radius: 3px; }
+  .nw-game-redact span:nth-child(2) { width: 62%; height: 1.1rem; background: var(--accent); }
+  .nw-game-stamp { align-self: flex-start; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0.3rem 0.55rem; }
+  .nw-game .work-info { display: flex; flex-direction: column; justify-content: center; padding: 1.6rem 1.8rem; }
+  .nw-game .work-title { font-size: 1.6rem; }
+  .nw-game-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .nw-game-meta span { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.7rem; }
+  @media (max-width: 640px) { .nw-card.nw-game { flex-direction: column; } .nw-game-visual { flex: none; min-height: 170px; border-right: 0; border-bottom: 1px solid var(--border); } .nw-game .work-info { padding: 1.1rem; } .nw-game .work-desc { display: block; } }
   @media (max-width: 1100px) { .nw-grid { grid-template-columns: repeat(4, 1fr); } .nw-card.nw-wide { grid-column: span 4; } .nw-card.nw-wide .video-wrap { aspect-ratio: 16/9; flex: none; min-height: 0; } }
   @media (max-width: 640px) { .nw-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .nw-card.nw-wide { grid-column: span 2; } .nw-poster-title { font-size: 0.95rem; } .nw-card .work-desc { display: none; } }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
@@ -717,6 +728,18 @@ window.scrollTo(0, 0);
   <h2 class="section-title reveal">Now building games<br>and AI-made films.</h2>
   <p class="about-text nw-intro" style="color: var(--muted);">Alongside client motion work, I now develop games and direct AI-generated video from first prompt to final cut, using Kling, Runway, Firefly and Higgsfield, finished in After Effects and Premiere.</p>
   <div class="nw-grid reveal-stagger">
+    <div class="nw-card nw-game">
+      <div class="nw-game-visual" aria-hidden="true">
+        <span class="nw-game-stamp">Classified until launch</span>
+        <div class="nw-game-redact"><span></span><span></span></div>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">Original game · In development</div>
+        <div class="work-title">My first game. Coming soon.</div>
+        <div class="work-desc">A game I'm designing and building end to end: game design, art direction, 3D assets, motion and code. The name and trailer arrive at launch.</div>
+        <div class="nw-game-meta"><span>Status: in development</span><span>Reveal: at launch</span></div>
+      </div>
+    </div>
     <div class="nw-card nw-wide">
       <div class="video-wrap" data-local-video="media/signal-form.mp4">
         <img class="video-thumb" src="images/work/signal-form.jpg" alt="SIGNAL / FORM motion study opening frame" loading="lazy" width="1280" height="720">
