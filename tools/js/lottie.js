@@ -166,7 +166,7 @@
   }
 
   function setIcon(playing) {
-    $('icoPause').hidden = !playing; $('icoPlay').hidden = playing;
+    $('icoPause').toggleAttribute('hidden', !playing); $('icoPlay').toggleAttribute('hidden', playing);
     playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
   }
 
