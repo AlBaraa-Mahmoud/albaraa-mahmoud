@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; connect-src 'self' blob: data:; upgrade-insecure-requests">
+<title>Video File Size and Bitrate Calculator (Free) | Hit Any Size Limit</title>
+<meta name="description" content="Work out a video's file size from its bitrate and length, or the bitrate you need to fit a size limit. Get the ffmpeg command and a quality check against YouTube's recommended bitrates. Free, in your browser.">
+<link rel="canonical" href="https://albaraa-mahmoud.com/tools/video-size">
+<meta property="og:title" content="Free Video File Size and Bitrate Calculator">
+<meta property="og:description" content="File size from bitrate, or the bitrate that fits a size limit, with a ready ffmpeg command. Runs in your browser.">
+<meta property="og:url" content="https://albaraa-mahmoud.com/tools/video-size">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albaraa-mahmoud.com/portfolio_og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="tools.css">
+<style>
+.inputs .row2{margin-bottom:0}
+.dropline{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border:1.5px dashed #3a3b44;border-radius:14px;cursor:pointer;position:relative;transition:border-color .2s;margin-bottom:1.1rem}
+.dropline:hover,.dropline.over{border-color:var(--accent)}
+.dropline input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dropline .ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent)}
+.dropline b{display:block;font-size:.92rem}
+.dropline span{font-size:.78rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
+.chips button{border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:.35rem .7rem;font-size:.76rem;font-weight:700;color:var(--muted);cursor:pointer}
+.chips button:hover{color:var(--text);border-color:var(--text)}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:1rem}
+.split div{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:.65rem .75rem}
+.split span{display:block;font-size:.68rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.split b{font-size:.98rem;font-weight:800}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video file size and bitrate calculator","url":"https://albaraa-mahmoud.com/tools/video-size","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"AlBaraa Mahmoud","url":"https://albaraa-mahmoud.com"}}</script>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="../" class="logo">AM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="./" class="on">Free tools</a></li>
+    <li class="hide-sm"><a href="../#work">Work</a></li>
+    <li class="hide-sm"><a href="../#services">Services</a></li>
+    <li><a href="../#hire" class="btn btn-primary btn-sm">Hire me</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+  <header class="t-hero">
+    <div class="crumb"><a href="./">Free tools</a> / Video size calculator</div>
+    <h1>Will your video <em>fit the limit?</em></h1>
+    <p class="lede">Work out a video's file size from its bitrate, or the bitrate you need to stay under a size limit. You get the export numbers, a ready ffmpeg command and a quick quality check.</p>
+    <div class="pills"><span class="pill"><i></i>Your files never leave your device</span><span class="pill">Free, no sign-up</span></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Mode">
+    <button type="button" role="tab" class="on" data-mode="fit" aria-selected="true">Bitrate for a size limit</button>
+    <button type="button" role="tab" data-mode="size" aria-selected="false">File size from bitrate</button>
+  </div>
+
+  <div class="work">
+    <section class="card inputs" aria-label="Your video">
+      <label class="dropline" id="drop">
+        <input type="file" id="file" accept="video/*" aria-label="Choose a video to read its length and size">
+        <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <span><b id="dropTitle">Optional: drop a video</b><span id="dropSub">I'll read its length, size and bitrate. It stays on your device.</span></span>
+      </label>
+
+      <div class="field">
+        <div class="fl">Length</div>
+        <div class="row2">
+          <div class="unit"><input type="number" id="mins" min="0" step="1" value="0" inputmode="numeric" aria-label="Minutes"><span>min</span></div>
+          <div class="unit"><input type="number" id="secs" min="0" step="0.1" value="30" inputmode="decimal" aria-label="Seconds"><span>sec</span></div>
+        </div>
+        <div class="chips" id="lenChips"><button type="button" data-s="6">6s</button><button type="button" data-s="15">15s</button><button type="button" data-s="30">30s</button><button type="button" data-s="60">1 min</button><button type="button" data-s="120">2 min</button></div>
+      </div>
+
+      <div class="field" id="fTarget">
+        <div class="fl">Size limit</div>
+        <div class="unit"><input type="number" id="target" min="0.1" step="0.1" value="25" inputmode="decimal" aria-label="Size limit in megabytes"><span>MB</span></div>
+        <div class="chips" id="sizeChips"><button type="button" data-mb="4">4 MB</button><button type="button" data-mb="8">8 MB</button><button type="button" data-mb="10">10 MB</button><button type="button" data-mb="16">16 MB</button><button type="button" data-mb="25">25 MB</button><button type="button" data-mb="50">50 MB</button><button type="button" data-mb="100">100 MB</button></div>
+      </div>
+
+      <div class="field" id="fVbr" hidden>
+        <div class="fl">Video bitrate</div>
+        <div class="unit"><input type="number" id="vbr" min="0" step="0.1" value="8" inputmode="decimal" aria-label="Video bitrate in megabits per second"><span>Mbps</span></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Audio</div>
+        <div class="seg" id="abr"><button type="button" data-v="0">None</button><button type="button" data-v="96">96k</button><button type="button" data-v="128" class="on">128k</button><button type="button" data-v="192">192k</button><button type="button" data-v="320">320k</button></div>
+      </div>
+
+      <div class="field">
+        <div class="fl">Export size</div>
+        <div class="row2">
+          <select class="inp" id="res" aria-label="Resolution">
+            <option value="360">360p</option><option value="480">480p</option><option value="720">720p</option><option value="1080" selected>1080p</option><option value="1440">1440p (2K)</option><option value="2160">2160p (4K)</option>
+          </select>
+          <select class="inp" id="fps" aria-label="Frame rate">
+            <option value="std" selected>24 to 30 fps</option><option value="high">48 to 60 fps</option>
+          </select>
+        </div>
+        <p class="sub">For a vertical video, pick the short side: 1080×1920 is 1080p.</p>
+      </div>
+      <p class="sub" id="srcNote"></p>
+    </section>
+
+    <aside class="card" aria-label="Result" aria-live="polite">
+      <h2 id="rTitle">Export at</h2>
+      <div class="big" id="rBig">-</div>
+      <p class="sub" id="rSub"></p>
+      <div class="split">
+        <div><span id="l1">Video</span><b id="v1">-</b></div>
+        <div><span id="l2">Audio</span><b id="v2">-</b></div>
+        <div><span id="l3">Total</span><b id="v3">-</b></div>
+      </div>
+      <div class="meter"><i id="meter"></i></div>
+      <p class="verdict" id="verdict"></p>
+      <p class="sub" id="verdictSub"></p>
+      <div class="field" style="margin-top:1.2rem">
+        <div class="fl">ffmpeg, two passes</div>
+        <div class="seg" id="os" style="margin-bottom:.5rem"><button type="button" data-v="1" class="on">Mac / Linux</button><button type="button" data-v="2">Windows</button></div>
+        <div class="code" id="cmd"></div>
+      </div>
+      <p class="sub">In Premiere or Media Encoder: H.264, VBR 2 pass, target bitrate as above, maximum bitrate about 1.5 times that.</p>
+    </aside>
+  </div>
+
+  <section class="sec">
+    <h2>Recommended upload bitrates</h2>
+    <p class="sub" style="margin:-.6rem 0 1rem">YouTube's recommended video bitrates for SDR uploads. They make a good reference for other platforms too, which compress your upload again anyway.</p>
+    <div class="tablewrap">
+      <table class="ref">
+        <thead><tr><th>Resolution</th><th>24 to 30 fps</th><th>48 to 60 fps</th></tr></thead>
+        <tbody>
+          <tr><td><b>2160p (4K)</b></td><td>35 to 45 Mbps</td><td>53 to 68 Mbps</td></tr>
+          <tr><td><b>1440p (2K)</b></td><td>16 Mbps</td><td>24 Mbps</td></tr>
+          <tr><td><b>1080p</b></td><td>8 Mbps</td><td>12 Mbps</td></tr>
+          <tr><td><b>720p</b></td><td>5 Mbps</td><td>7.5 Mbps</td></tr>
+          <tr><td><b>480p</b></td><td>2.5 Mbps</td><td>4 Mbps</td></tr>
+          <tr><td><b>360p</b></td><td>1 Mbps</td><td>1.5 Mbps</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub">Source: <a href="https://support.google.com/youtube/answer/1722171" rel="noopener" style="color:var(--accent)">YouTube recommended upload encoding settings</a>.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <details><summary>How is the file size worked out?</summary><p>Size = (video bitrate + audio bitrate) × length ÷ 8. A 30 second video at 8 Mbps with 128k audio is about 30.5 MB. The container adds a little on top, so when you aim for a limit I leave 3% of room.</p></details>
+    <details><summary>Is 1 MB 1,000 or 1,024 kilobytes?</summary><p>Here 1 MB is 1,000,000 bytes, the way most upload pages count. Some apps count 1,048,576 bytes, which gives you a bit more room, so aiming by the smaller number is the safe side.</p></details>
+    <details><summary>Why two passes?</summary><p>The first pass reads the whole video to see where the detail is, and the second spends the bitrate where it's needed. You land close to the size you aimed for, with better quality than one pass at the same size.</p></details>
+    <details><summary>My bitrate is too low. What helps most?</summary><p>Lower the resolution first, for example 720p instead of 1080p, then lower the frame rate to 25 or 24. Trim the length if you can. Fast motion, grain and noise need the most bitrate, so a cleaner render compresses better.</p></details>
+    <details><summary>Is my video uploaded?</summary><p>No. If you drop a video, the page only reads its length and size on your device. Nothing is sent to a server.</p></details>
+  </section>
+
+  <div class="hire">
+    <div><h3>Need the video made, not just sized?</h3><p>I make performance video ads and motion graphics, delivered in every size and format each platform wants.</p></div>
+    <a href="../#hire" class="btn btn-primary">Hire me →</a>
+  </div>
+
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="./">All free tools</a> · <a href="gif">GIF maker</a> · <a href="safe-zones">Ad safe zones</a> · <a href="lottie">Lottie previewer</a></span></footer>
+</main>
+<script src="js/video-size.js"></script>
+</body>
+</html>

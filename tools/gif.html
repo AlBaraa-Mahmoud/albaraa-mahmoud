@@ -82,8 +82,8 @@
           </div>
           <div class="row2" style="margin-top:.4rem"><button type="button" class="btn btn-ghost btn-sm" id="setStart">Start at playhead</button><button type="button" class="btn btn-ghost btn-sm" id="setEnd">End at playhead</button></div>
         </div>
-        <div class="field"><div class="fl">Frame rate</div><div class="seg" id="fps"><button type="button" data-v="8">8</button><button type="button" data-v="10">10</button><button type="button" data-v="12" class="on">12</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="25">25</button></div></div>
-        <div class="field"><div class="fl">Width</div><div class="seg" id="vwidth"><button type="button" data-v="320">320</button><button type="button" data-v="480" class="on">480</button><button type="button" data-v="640">640</button><button type="button" data-v="800">800</button></div></div>
+        <div class="field"><div class="fl">Frame rate</div><div class="seg" id="fps"><button type="button" data-v="8">8</button><button type="button" data-v="10">10</button><button type="button" data-v="12" class="on">12</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="25">25</button><button type="button" data-v="30">30</button></div></div>
+        <div class="field"><div class="fl">Width</div><div class="seg" id="vwidth"><button type="button" data-v="320">320</button><button type="button" data-v="480" class="on">480</button><button type="button" data-v="640">640</button><button type="button" data-v="800">800</button><button type="button" data-v="1080">1080</button><button type="button" data-v="0">Original</button></div></div>
       </div>
       <div id="gifOpts" hidden>
         <div class="field"><div class="fl">Size <output id="scaleOut">100%</output></div><div class="seg" id="gscale"><button type="button" data-v="1" class="on">100%</button><button type="button" data-v="0.75">75%</button><button type="button" data-v="0.5">50%</button><button type="button" data-v="0.33">33%</button></div></div>
@@ -95,6 +95,7 @@
       <div class="est"><span>Output</span><b id="est">Add a file to start</b></div>
       <p class="warn" id="warn"></p>
       <button type="button" class="btn btn-primary go" id="go" disabled>Make GIF</button>
+      <button type="button" class="btn btn-ghost go" id="stop" hidden>Stop</button>
       <div class="prog" id="prog"><i id="progBar"></i></div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
     </aside>
@@ -105,16 +106,16 @@
     <ol class="steps">
       <li><b>Add your file</b><p>Drop a video to turn into a GIF, or a GIF you want smaller. It opens right in this page.</p></li>
       <li><b>Pick the look</b><p>Trim the clip, then set the width, frame rate and colors. The estimate updates as you go.</p></li>
-      <li><b>Download</b><p>The GIF is built on your device in a few seconds. Compare the size, then save it.</p></li>
+      <li><b>Download</b><p>The GIF is built on your device. Short clips take seconds; long or full-size ones take a few minutes. Compare the size, then save it.</p></li>
     </ol>
   </section>
 
   <section class="sec">
     <h2>Questions</h2>
     <details><summary>Are my files uploaded anywhere?</summary><p>No. The GIF is made by code running in your browser. Your video or GIF is never sent to a server, so it's safe for client work under NDA.</p></details>
-    <details><summary>How do I make the GIF smaller?</summary><p>Lower the width first, then the frame rate. 480 px at 12 fps is a good start for most screens. Fewer colors also helps, and works best for flat graphics and UI. Keep "Smaller file" on.</p></details>
+    <details><summary>How do I make the GIF smaller?</summary><p>Lower the width first, then the frame rate. 480 px at 12 fps is a good start for most screens; use 1080 or Original when you need full quality. Fewer colors also helps, and works best for flat graphics and UI. Keep "Smaller file" on.</p></details>
     <details><summary>What's the best frame rate for a GIF?</summary><p>10 to 15 fps feels smooth for most motion. Go up to 20 or 25 only for short, fast clips, because each extra frame adds size.</p></details>
-    <details><summary>Is there a length limit?</summary><p>Clips up to 30 seconds work best. Longer GIFs get very large, so a short loop or a video file is usually the better choice.</p></details>
+    <details><summary>Is there a length or size limit?</summary><p>You can make GIFs up to 2 minutes long and up to the video's original width (1920 px at most). Long or full-size GIFs get very large, often tens of megabytes, so check where it will be used. For long clips, a lower frame rate keeps the file manageable.</p></details>
   </section>
 
   <div class="hire">
@@ -122,7 +123,7 @@
     <a href="../#hire" class="btn btn-primary">Hire me →</a>
   </div>
 
-  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="./">All free tools</a> · <a href="safe-zones">Ad safe zones</a> · <a href="js/THIRD-PARTY-NOTICES.txt">Open-source notices</a></span></footer>
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="./">All free tools</a> · <a href="safe-zones">Ad safe zones</a> · <a href="video-size">Video size calculator</a> · <a href="lottie">Lottie previewer</a> · <a href="js/THIRD-PARTY-NOTICES.txt">Open-source notices</a></span></footer>
 </main>
 <script src="js/gif.js"></script>
 </body>
