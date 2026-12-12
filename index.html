@@ -343,10 +343,10 @@
   .nw-game-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
   .nw-game-meta span { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.7rem; }
   @media (max-width: 640px) { .nw-card.nw-game { flex-direction: column; } .nw-game-visual { flex: none; min-height: 170px; border-right: 0; border-bottom: 1px solid var(--border); } .nw-game .work-info { padding: 1.1rem; } .nw-game .work-desc { display: block; } }
-.np{position:absolute;inset:0;container-type:inline-size;display:flex;flex-direction:column;justify-content:space-between;padding:7cqw;overflow:hidden;font-family:var(--font-display,'Plus Jakarta Sans',sans-serif)}
+.np{position:absolute;inset:0;container-type:size;display:flex;flex-direction:column;justify-content:space-between;padding:7cqw;overflow:hidden;font-family:var(--font-display,'Plus Jakarta Sans',sans-serif)}
 .np>*{position:relative;z-index:2}
 .np-top{display:flex;justify-content:space-between;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:max(9px,4.2cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
-.np-head{font-weight:800;line-height:.86;letter-spacing:-.05em;font-size:21cqw;text-transform:uppercase}
+.np-head{font-weight:800;line-height:.86;letter-spacing:-.05em;font-size:min(21cqw,24cqh);text-transform:uppercase}
 .np-foot{margin-top:5cqw;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:max(9px,4cqw);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 .np-art{position:absolute;inset:0;z-index:1;pointer-events:none}
 .np-art svg{position:absolute;width:100%;height:100%}
@@ -355,6 +355,9 @@
 .np-2 .np-head{color:transparent;-webkit-text-stroke:.5cqw #f2ead8}
 .np-2 .np-head b{color:#ff5e1a;-webkit-text-stroke:0}
 .np-3{background:#f2ead8;color:#0f3b2a}
+.np-3 .np-art{inset:auto;top:17%;right:7%;width:54%;height:40%}
+@container (orientation:landscape){.np-3 .np-art{top:22%;width:38%;height:56%}}
+.np-head{max-width:100%}
 .np-4{background:#120d1d;color:#f2f2f3}
 .np-4::before,.np-4::after{content:"";position:absolute;left:0;right:0;height:11%;background:#000;z-index:1}
 .np-4::before{top:0}.np-4::after{bottom:0}
@@ -815,9 +818,9 @@ window.scrollTo(0, 0);
     <div class="nw-card">
       <div class="video-wrap">
         <div class="np np-3" aria-hidden="true">
-  <div class="np-art"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice"><g class="np-rise"><g fill="#1f7a4d"><rect x="16" y="88" width="14" height="14" rx="2"/><rect x="34" y="78" width="14" height="24" rx="2"/><rect x="52" y="64" width="14" height="38" rx="2"/></g><rect x="70" y="46" width="14" height="56" rx="2" fill="#ff5e1a"/><circle cx="77" cy="36" r="6" fill="none" stroke="#0f3b2a" stroke-width="1.6"/></g></svg></div>
+  <div class="np-art"><svg viewBox="12 26 76 80" preserveAspectRatio="xMaxYMid meet"><g class="np-rise"><g fill="#1f7a4d"><rect x="16" y="88" width="14" height="14" rx="2"/><rect x="34" y="78" width="14" height="24" rx="2"/><rect x="52" y="64" width="14" height="38" rx="2"/></g><rect x="70" y="46" width="14" height="56" rx="2" fill="#ff5e1a"/><circle cx="77" cy="36" r="6" fill="none" stroke="#0f3b2a" stroke-width="1.6"/></g></svg></div>
   <div class="np-top"><span>File 03</span><span>AI Ad · Arabic</span></div>
-  <div><div class="np-head" style="font-size:19cqw">Plan<br>big.</div><div class="np-foot"><span>&#9654; Press play</span></div></div>
+  <div><div class="np-head" style="font-size:min(19cqw,24cqh)">Plan<br>big.</div><div class="np-foot"><span>&#9654; Press play</span></div></div>
 </div>
         <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
         <template class="video-embed-src">https://drive.google.com/file/d/11VqEEWAdA_4nJoS7WORYYUIczvxNqBYy/preview</template>
@@ -833,7 +836,7 @@ window.scrollTo(0, 0);
         <div class="np np-4" aria-hidden="true">
   <div class="np-art"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice"><g class="np-spin"><circle cx="50" cy="78" r="22" fill="none" stroke="#c9a7ff" stroke-opacity=".5" stroke-width="1"/><circle cx="50" cy="78" r="3" fill="#c9a7ff"/><g fill="none" stroke="#c9a7ff" stroke-opacity=".8"><circle cx="50" cy="66" r="5"/><circle cx="60.4" cy="84" r="5"/><circle cx="39.6" cy="84" r="5"/></g></g></svg></div>
   <div class="np-top" style="margin-top:9%"><span>File 04</span><span>AI Cinematic</span></div>
-  <div><div class="np-head" style="font-size:16cqw">Lights.<br>Camera.<br><b>AI.</b></div><div class="np-foot" style="margin-bottom:9%"><span>&#9654; Press play</span></div></div>
+  <div><div class="np-head" style="font-size:min(16cqw,20cqh)">Lights.<br>Camera.<br><b>AI.</b></div><div class="np-foot" style="margin-bottom:9%"><span>&#9654; Press play</span></div></div>
 </div>
         <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
         <template class="video-embed-src">https://drive.google.com/file/d/1MrOGMlm6I_JyY1XzO_53vsyL5g4ghpes/preview</template>
