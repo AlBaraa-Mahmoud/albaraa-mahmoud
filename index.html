@@ -375,6 +375,22 @@
 .video-wrap:has(.np-2) .video-play-btn,.video-wrap:has(.np-4) .video-play-btn{background:#ff5e1a}
 .video-wrap:has(.np):hover .video-play-btn{transform:scale(1.08)}
 .video-wrap:has(.np) .video-play-btn svg{width:16px;height:16px}
+/* R12: poster graphic sits in its own band between the label and the headline, so no text ever overlaps it */
+.np-top{order:1;gap:3cqw;font-size:max(8px,4cqw)}
+.np>div:last-child{order:3}
+.np .np-art{position:relative;inset:auto;top:auto;right:auto;width:auto;height:auto;order:2;flex:1 1 auto;min-height:0;margin:4cqw 0;z-index:1}
+@container (orientation:landscape){.np-3 .np-art{top:auto;width:auto;height:auto}}
+.np .np-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.np-tick,.np-spin,.np-rise{transform-box:fill-box}
+.np-spin{transform-origin:center}
+.np-foot span{display:inline-flex;align-items:center;padding:.6em 1em;border-radius:999px;transition:transform .2s}
+.np-1 .np-foot span{background:#0c0d10;color:#ff5e1a}
+.np-2 .np-foot span,.np-4 .np-foot span{background:#ff5e1a;color:#0c0d10}
+.np-3 .np-foot span{background:#0f3b2a;color:#f2ead8}
+@container (max-width:200px){.np-4 .np-head{font-size:14cqw!important}}
+.video-wrap:has(.np) .video-play-btn{display:none}
+.video-wrap:has(.np):hover .np-foot span{transform:scale(1.06)}
+
   @media (max-width: 1100px) { .nw-grid { grid-template-columns: repeat(4, 1fr); } .nw-card.nw-wide { grid-column: span 4; } .nw-card.nw-wide .video-wrap { aspect-ratio: 16/9; flex: none; min-height: 0; } }
   @media (max-width: 640px) { .nw-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .nw-card.nw-wide { grid-column: span 2; } .nw-poster-title { font-size: 0.95rem; } .nw-card .work-desc { display: none; } }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
@@ -786,7 +802,7 @@ window.scrollTo(0, 0);
     <div class="nw-card">
       <div class="video-wrap">
         <div class="np np-1" aria-hidden="true">
-  <div class="np-art"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice"><g class="np-tick"><rect x="14" y="44" width="78" height="40" rx="4" fill="#0c0d10"/><circle cx="66" cy="44" r="4" fill="#ff5e1a"/><circle cx="66" cy="84" r="4" fill="#ff5e1a"/><line x1="66" y1="50" x2="66" y2="78" stroke="#ff5e1a" stroke-width="1" stroke-dasharray="2 2"/><text x="20" y="58" font-family="monospace" font-size="5" fill="#ff5e1a">BOARDING</text><text x="20" y="70" font-family="sans-serif" font-weight="800" font-size="10" fill="#f2ead8">CAI → ???</text><g fill="#f2ead8"><rect x="72" y="54" width="1.5" height="20"/><rect x="75" y="54" width="3" height="20"/><rect x="80" y="54" width="1" height="20"/><rect x="83" y="54" width="2.5" height="20"/><rect x="87" y="54" width="1.5" height="20"/></g></g></svg></div>
+  <div class="np-art"><svg viewBox="10 38 86 52" preserveAspectRatio="xMidYMid meet"><g class="np-tick"><rect x="14" y="44" width="78" height="40" rx="4" fill="#0c0d10"/><circle cx="66" cy="44" r="4" fill="#ff5e1a"/><circle cx="66" cy="84" r="4" fill="#ff5e1a"/><line x1="66" y1="50" x2="66" y2="78" stroke="#ff5e1a" stroke-width="1" stroke-dasharray="2 2"/><text x="20" y="58" font-family="monospace" font-size="5" fill="#ff5e1a">BOARDING</text><text x="20" y="70" font-family="sans-serif" font-weight="800" font-size="10" fill="#f2ead8">CAI → ???</text><g fill="#f2ead8"><rect x="72" y="54" width="1.5" height="20"/><rect x="75" y="54" width="3" height="20"/><rect x="80" y="54" width="1" height="20"/><rect x="83" y="54" width="2.5" height="20"/><rect x="87" y="54" width="1.5" height="20"/></g></g></svg></div>
   <div class="np-top"><span>File 01</span><span>AI Animation</span></div>
   <div><div class="np-head">Pack<br>light.</div><div class="np-foot"><span>&#9654; Press play</span></div></div>
 </div>
@@ -802,7 +818,7 @@ window.scrollTo(0, 0);
     <div class="nw-card">
       <div class="video-wrap">
         <div class="np np-2" aria-hidden="true">
-  <div class="np-art"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice"><g class="np-tick" stroke="#ff5e1a" stroke-linecap="round"><line x1="-10" y1="70" x2="60" y2="70" stroke-width="1.2"/><line x1="-10" y1="76" x2="45" y2="76" stroke-width=".8"/><line x1="-10" y1="82" x2="70" y2="82" stroke-width="1.6"/><line x1="-10" y1="88" x2="38" y2="88" stroke-width=".6"/></g><circle cx="72" cy="78" r="9" fill="#f2ead8"/><circle cx="72" cy="78" r="16" fill="none" stroke="#f2ead8" stroke-opacity=".25"/><circle cx="72" cy="78" r="24" fill="none" stroke="#f2ead8" stroke-opacity=".12"/></svg></div>
+  <div class="np-art"><svg viewBox="-4 52 102 52" preserveAspectRatio="xMaxYMid meet"><g class="np-tick" stroke="#ff5e1a" stroke-linecap="round"><line x1="-80" y1="70" x2="60" y2="70" stroke-width="1.2"/><line x1="-80" y1="76" x2="45" y2="76" stroke-width=".8"/><line x1="-80" y1="82" x2="70" y2="82" stroke-width="1.6"/><line x1="-80" y1="88" x2="38" y2="88" stroke-width=".6"/></g><circle cx="72" cy="78" r="9" fill="#f2ead8"/><circle cx="72" cy="78" r="16" fill="none" stroke="#f2ead8" stroke-opacity=".25"/><circle cx="72" cy="78" r="24" fill="none" stroke="#f2ead8" stroke-opacity=".12"/></svg></div>
   <div class="np-top"><span>File 02</span><span>AI Automotive</span></div>
   <div><div class="np-head">Hold<br><b>on.</b></div><div class="np-foot"><span>&#9654; Press play</span></div></div>
 </div>
@@ -834,7 +850,7 @@ window.scrollTo(0, 0);
     <div class="nw-card">
       <div class="video-wrap">
         <div class="np np-4" aria-hidden="true">
-  <div class="np-art"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice"><g class="np-spin"><circle cx="50" cy="78" r="22" fill="none" stroke="#c9a7ff" stroke-opacity=".5" stroke-width="1"/><circle cx="50" cy="78" r="3" fill="#c9a7ff"/><g fill="none" stroke="#c9a7ff" stroke-opacity=".8"><circle cx="50" cy="66" r="5"/><circle cx="60.4" cy="84" r="5"/><circle cx="39.6" cy="84" r="5"/></g></g></svg></div>
+  <div class="np-art"><svg viewBox="26 54 48 48" preserveAspectRatio="xMidYMid meet"><g class="np-spin"><circle cx="50" cy="78" r="22" fill="none" stroke="#c9a7ff" stroke-opacity=".5" stroke-width="1"/><circle cx="50" cy="78" r="3" fill="#c9a7ff"/><g fill="none" stroke="#c9a7ff" stroke-opacity=".8"><circle cx="50" cy="66" r="5"/><circle cx="60.4" cy="84" r="5"/><circle cx="39.6" cy="84" r="5"/></g></g></svg></div>
   <div class="np-top" style="margin-top:9%"><span>File 04</span><span>AI Cinematic</span></div>
   <div><div class="np-head" style="font-size:min(16cqw,20cqh)">Lights.<br>Camera.<br><b>AI.</b></div><div class="np-foot" style="margin-bottom:9%"><span>&#9654; Press play</span></div></div>
 </div>
