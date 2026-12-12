@@ -1,5 +1,6 @@
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin.woff2) format('woff2')}
 :root{--bg:#0c0d10;--surface:#16171b;--surface-2:#1c1d22;--border:#26272d;--accent:#ff5e1a;--text:#f2f2f3;--muted:#9a9aa2;--ok:#3ccf8e;--pad:clamp(1.1rem,4vw,3.5rem);--r:18px}
+[hidden]{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
