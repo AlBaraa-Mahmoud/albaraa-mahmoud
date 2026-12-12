@@ -562,9 +562,13 @@ footer{padding:2.5rem 0;display:flex;justify-content:space-between;color:var(--m
 
 /* SECTION PAGING: read a tall section to its end, then move to the next */
 html{scroll-padding-top:var(--navh,64px)}
-.hero,section{min-height:calc(100svh - var(--navh,64px));display:flex;flex-direction:column;justify-content:center}
+.hero{min-height:calc(100svh - var(--navh,64px));display:flex;flex-direction:column;justify-content:center}
 .hero>.wrap,section>.wrap{width:100%}
-section{padding:clamp(4rem,9vh,6.5rem) 0!important}
+section{padding:clamp(3rem,8vw,4.5rem) 0!important}
+/* full-screen sections only where the mouse pages through them; on phones and tablets sections take their natural height */
+@media (hover:hover) and (pointer:fine) and (min-width:1025px){
+ section{min-height:calc(100svh - var(--navh,64px));display:flex;flex-direction:column;justify-content:center;padding:clamp(4rem,9vh,6.5rem) 0!important}
+}
 section#what{justify-content:flex-start}
 /* HIRE: nav highlight, hero strip, floating button */
 .nav-links a.hl{color:var(--accent);font-weight:700}
@@ -583,7 +587,6 @@ section#what{justify-content:flex-start}
   .mnav.on{display:flex;flex-direction:column;position:fixed;top:var(--navh,64px);left:0;right:0;z-index:55;background:rgba(12,13,16,.97);border-bottom:1px solid var(--border);padding:1rem 1.4rem 1.4rem;gap:.2rem}
   .mnav a{padding:.8rem 0;border-bottom:1px solid var(--border);font-weight:600}
   .mnav a.hl{color:var(--accent)}
-  .hero,section{min-height:calc(100svh - var(--navh,64px))}
 }
 @media (max-width:640px){.fab-hire{left:16px;right:16px;bottom:14px;justify-content:center}.hire-strip a{margin-left:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fab-hire i{animation:none}}
