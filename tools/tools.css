@@ -26,6 +26,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(12,13,16,.78);backdrop-filt
 .nav-links a{font-size:.88rem;font-weight:600;color:var(--muted);padding:.45rem .8rem;border-radius:999px;transition:color .2s,background .2s}
 .nav-links a:hover{color:var(--text)}
 .nav-links a.on{color:var(--text);background:var(--surface-2)}
+.nav-links a.btn-primary,.nav-links a.btn-primary:hover{color:#0c0d10;background:var(--accent)}
 @media(max-width:720px){.nav-links .hide-sm{display:none}}
 
 /* hero */
