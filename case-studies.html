@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <style>html{background:#0c0d10;color-scheme:dark}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <title>Case Studies — AlBaraa Mahmoud, Motion Designer & Video Producer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +18,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0c0d10">
-<meta name="description" content="Case studies from AlBaraa Mahmoud — Senior Motion Designer & Video Producer. Brand films, CTV creatives, product campaigns, and app promo videos for Al-Futtaim, ElAhly Tamkeen, Sealy, ArabyAds, Welab, and TireEX.">
+<meta name="description" content="Case studies from AlBaraa Mahmoud — Senior Motion Designer & Video Producer. Brand films, CTV creatives, product campaigns, and app promo videos for Al-Futtaim, ElAhly Tamkeen, Sealy, ArabyAds, and TireEX.">
 <meta name="keywords" content="motion design case study, video production case study, brand film example, CTV creative example, AlBaraa Mahmoud portfolio">
 <meta name="author" content="AlBaraa Mahmoud">
 <meta name="robots" content="index, follow">
@@ -210,17 +212,6 @@
     <div class="case-row"><span class="label">Challenge</span><p>Design a performance-oriented creative for Connected TV — a format that demands broadcast-level polish but still needs to perform against measurable outcomes.</p></div>
     <div class="case-row"><span class="label">Process</span><p>Built as part of ongoing performance marketing production, with pacing and typography sized for a big screen, distinct from social-first UGC formats.</p></div>
     <div class="case-row"><span class="label">Result</span><p>A CTV-native creative used within a broader performance campaign.</p></div>
-  </div>
-</div>
-
-<div class="case">
-  <div class="case-embed"><iframe src="https://player.vimeo.com/video/1092513635" title="Welab SaaS Explainer" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
-  <div>
-    <span class="case-tag">SaaS Explainer</span>
-    <h2>Welab SaaS Explainer</h2>
-    <div class="case-row"><span class="label">Challenge</span><p>Explain an abstract software product clearly to a non-technical audience in under two minutes.</p></div>
-    <div class="case-row"><span class="label">Process</span><p>2D motion graphics and UI-style animation used to visualize the product's workflow step by step.</p></div>
-    <div class="case-row"><span class="label">Result</span><p>A clear, concise explainer video used in Welab's sales and marketing funnel.</p></div>
   </div>
 </div>
 
@@ -445,7 +436,7 @@
   // moving between sections within a single page. Any browser without working
   // fetch/DOMParser (or any response missing #page-content) falls back to a normal
   // full navigation, so this is purely additive — nothing breaks if it can't run.
-  var KNOWN_PAGES = ['index.html', 'services.html', 'case-studies.html', 'blog.html'];
+  var KNOWN_PAGES = ['services.html', 'case-studies.html', 'blog.html']; // the home page has its own layout and loads in full
   var content = document.getElementById('page-content');
   // Browsers block fetch() against file:// URLs for security (no CORS story for
   // local files) — opening this site by double-clicking the HTML file instead of
