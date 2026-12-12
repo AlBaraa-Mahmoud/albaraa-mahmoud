@@ -128,6 +128,7 @@
 }
 </script>
 <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/plus-jakarta-sans-latin.woff2) format('woff2')}
 :root{
@@ -937,6 +938,26 @@ input:not([type=checkbox]):not([type=radio]),textarea{-webkit-appearance:none;ap
 @media (max-width:640px){.arow{grid-template-columns:1fr auto;gap:.3rem .8rem}.arow-d{grid-column:1/-1}.arow-i{display:none}}
 .steps-how{margin:.2rem 0 0;padding-left:1.2rem;display:grid;gap:.45rem;font-size:.88rem;color:var(--muted);line-height:1.45}
 .steps-how li::marker{color:var(--accent);font-weight:700}
+.px-wait [data-rp]{visibility:hidden}
+/* New services band */
+#offers{padding-top:1rem}
+.offers{position:relative;border-radius:28px;background:var(--accent);color:#0c0d10;padding:clamp(1.6rem,4vw,3.2rem);overflow:hidden}
+.offers-h{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.offers-h .tag{display:inline-block;background:#0c0d10;color:var(--accent);font-weight:800;font-size:.72rem;letter-spacing:.06em;padding:.35rem .7rem;border-radius:999px}
+.offers-h h2{font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin-top:.8rem;color:#0c0d10}
+.offers-h p{max-width:380px;font-weight:600;font-size:1rem;line-height:1.5}
+.ogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.ocard{background:#0c0d10;color:var(--text);border-radius:20px;padding:1.4rem;display:flex;flex-direction:column;transition:transform .3s}
+.ocard:hover{transform:translateY(-4px)}
+.ocard h3{font-size:1.18rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.ocard .for{color:var(--muted);font-size:.86rem;margin-top:.4rem;line-height:1.45;min-height:2.9em}
+.ocard .price{font-size:2.3rem;font-weight:800;letter-spacing:-.04em;margin:1rem 0 0;color:var(--accent)}
+.ocard .unit{font-size:.8rem;color:var(--muted);font-weight:600}
+.ocard ul{list-style:none;margin:1rem 0 1.3rem;display:flex;flex-direction:column;gap:.5rem;font-size:.86rem}
+.ocard li{display:flex;gap:.55rem}.ocard li::before{content:"✓";color:var(--accent)}
+.ocard .btn{margin-top:auto;justify-content:center}
+@media (max-width:1100px){.ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ogrid{grid-template-columns:1fr}.offers{border-radius:20px}}
 </style>
 </head>
 <body>
@@ -985,6 +1006,23 @@ input:not([type=checkbox]):not([type=radio]),textarea{-webkit-appearance:none;ap
 
 
 
+
+<section id="offers">
+  <div class="wrap">
+    <div class="offers rv">
+      <div class="offers-h">
+        <div><span class="tag">New services</span><h2>Four new ways<br>to work with me.</h2></div>
+        <p>Clear scope, clear price. Send a request and I'll reply within a day with a final quote.</p>
+      </div>
+      <div class="ogrid">
+        <div class="ocard"><h3>Monthly Ad Package</h3><div class="for">Eight short ads every month for your always-on campaigns.</div><div class="price"><span data-rp="mon">$1,800</span></div><div class="unit">from, per month</div><ul><li>8 short ads a month</li><li>Sized for Meta, TikTok and YouTube</li><li>One team on your ads all year</li></ul><button type="button" class="btn btn-primary" data-buy="Monthly Ad Package" data-price="1800">Request this package</button></div>
+        <div class="ocard"><h3>Ad Versions and Sizes</h3><div class="for">Turn one finished ad into more languages and formats.</div><div class="price"><span data-rp="size">$150</span></div><div class="unit">from, for 3 sizes</div><ul><li>TikTok, Reels and YouTube sizes</li><li>Each extra language from <span data-rp="lang">$250</span></li><li>Text and subtitles swapped for you</li></ul><button type="button" class="btn btn-primary" data-buy="Ad Versions and Sizes" data-price="150">Request this package</button></div>
+        <div class="ocard"><h3>Lottie Animation</h3><div class="for">Light, sharp animations for your app or website.</div><div class="price"><span data-rp="lot">$150</span></div><div class="unit">from, per animation</div><ul><li>Pack of 5 from <span data-rp="lot5">$600</span></li><li>Exported as Lottie JSON</li><li>Ready for iOS, Android and web</li></ul><button type="button" class="btn btn-primary" data-buy="Lottie Animation" data-price="150">Request this package</button></div>
+        <div class="ocard"><h3>Game Marketing Pack</h3><div class="for">A store video and store images for your game launch.</div><div class="price"><span data-rp="gmk">$700</span></div><div class="unit">from, per game</div><ul><li>Store preview video</li><li>Store screenshots and capsule art</li><li>Delivered in each store's sizes</li></ul><button type="button" class="btn btn-primary" data-buy="Game Marketing Pack" data-price="700">Request this package</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <span id="about" style="display:block;height:0" aria-hidden="true"></span>
 <section id="what" style="padding-top:1rem">
@@ -1537,16 +1575,18 @@ document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('clic
 
 // R16: every price follows the visitor's region (Egypt in EGP, Arab & Gulf in USD, rest of world in USD)
 (function(){
- var P={eg:{cur:'USD',social:350,ai:400,exp:600,trl:850,min:400,rev:60,src:100,bud:['Under $400','$400 to $1k','$1k to $3k','$3k+']},
-  arab:{cur:'USD',social:350,ai:400,exp:600,trl:850,min:400,rev:60,src:100,bud:['Under $400','$400 to $1k','$1k to $3k','$3k+']},
-  intl:{cur:'USD',social:900,ai:1000,exp:1800,trl:2800,min:1000,rev:150,src:250,bud:['Under $1k','$1k to $3k','$3k to $8k','$8k+']}};
- var KEY={'Social Ad Pack':'social','AI Film':'ai','Motion Explainer':'exp','Game Trailer':'trl'};
- // The visitor's region, read from the browser's time zone.
+ var P={eg:{cur:'USD',social:350,ai:400,exp:600,trl:850,min:400,rev:60,src:100,mon:700,lang:100,size:60,lot:60,lot5:250,gmk:300,bud:['Under $400','$400 to $1k','$1k to $3k','$3k+']},
+  arab:{cur:'USD',social:350,ai:400,exp:600,trl:850,min:400,rev:60,src:100,mon:700,lang:100,size:60,lot:60,lot5:250,gmk:300,bud:['Under $400','$400 to $1k','$1k to $3k','$3k+']},
+  intl:{cur:'USD',social:900,ai:1000,exp:1800,trl:2800,min:1000,rev:150,src:250,mon:1800,lang:250,size:150,lot:150,lot5:600,gmk:700,bud:['Under $1k','$1k to $3k','$3k to $8k','$8k+']}};
+ var KEY={'Social Ad Pack':'social','AI Film':'ai','Motion Explainer':'exp','Game Trailer':'trl','Monthly Ad Package':'mon','Ad Versions and Sizes':'size','Lottie Animation':'lot','Game Marketing Pack':'gmk'};
+ // The visitor's region: the country Cloudflare sees (/cdn-cgi/trace), or the browser's time zone if that isn't available.
  var ARAB=/^(Asia\/(Riyadh|Dubai|Kuwait|Qatar|Bahrain|Muscat|Amman|Beirut|Baghdad|Damascus|Gaza|Hebron|Aden)|Africa\/(Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Nouakchott|Djibouti|Mogadishu)|Indian\/Comoro)$/;
  function guess(){
   var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   return tz==='Africa/Cairo'?'eg':ARAB.test(tz)?'arab':'intl';}
  var R=guess();
+ var ARABC=/^(SA|AE|KW|QA|BH|OM|JO|LB|IQ|SY|PS|YE|LY|TN|DZ|MA|SD|MR|DJ|SO|KM)$/;
+ function fromCountry(c){return c==='EG'?'eg':ARABC.test(c)?'arab':'intl'}
  function num(n){return Math.round(n).toLocaleString('en-US')}
  window.AMfmt=function(n){return P[R].cur==='EGP'?'EGP '+num(n):'$'+num(n)};
  function apply(r){R=r;var p=P[r];
@@ -1556,6 +1596,10 @@ document.querySelectorAll('.chips').forEach(function(g){g.addEventListener('clic
   document.querySelectorAll('[data-ak]').forEach(function(i){var v=p[i.dataset.ak];i.value=v;i.parentNode.querySelector('em').textContent='+'+AMfmt(v);});
   var bc=document.querySelectorAll('#budChips button');bc.forEach(function(b,i){b.textContent=p.bud[i];if(b.classList.contains('on')){var sb=document.getElementById('sumBud');if(sb)sb.textContent=p.bud[i];}});
 }
+ var rq=false;
+ if(!rq&&window.fetch&&location.protocol==='https:'){var de=document.documentElement,fin=false;de.classList.add('px-wait');
+  var end=function(r){if(fin)return;fin=true;if(r)apply(r);de.classList.remove('px-wait')};setTimeout(function(){end()},1500);
+  fetch('/cdn-cgi/trace',{cache:'no-store'}).then(function(x){return x.ok?x.text():''}).then(function(t){var m=/^loc=([A-Z]{2})$/m.exec(t||'');end(m?fromCountry(m[1]):'')}).catch(function(){end()});}
  window.AMregion=function(){var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return {key:R,p:P[R],tz:tz==='Africa/Cairo'?'eg':ARAB.test(tz)?'arab':'intl'}};
  apply(R);})();
 
