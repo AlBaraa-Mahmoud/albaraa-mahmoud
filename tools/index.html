@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; upgrade-insecure-requests">
+<title>Free Tools for Motion Designers and Ad Makers | AlBaraa Mahmoud</title>
+<meta name="description" content="Free, private tools for video ads and motion design: a video to GIF converter and GIF compressor, and an ad safe zone checker for TikTok, Reels, Stories and Shorts. Everything runs in your browser.">
+<link rel="canonical" href="https://albaraa-mahmoud.com/tools/">
+<meta property="og:title" content="Free tools for motion designers and ad makers">
+<meta property="og:description" content="GIF maker and compressor, and an ad safe zone checker. Free and private, in your browser.">
+<meta property="og:url" content="https://albaraa-mahmoud.com/tools/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albaraa-mahmoud.com/portfolio_og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="tools.css">
+<style>
+.art-gif{display:grid;place-items:center}
+.art-gif .frames{display:flex;gap:10px;transform:rotate(-6deg)}
+.art-gif .frames i{width:74px;height:96px;border-radius:12px;background:#1c1d22;border:1px solid #2c2d34;position:relative;overflow:hidden}
+.art-gif .frames i::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--accent);top:34px;left:calc(var(--x) * 1px);box-shadow:0 0 18px var(--accent)}
+.art-gif .badge{position:absolute;right:22px;bottom:20px;font-weight:800;font-size:.8rem;background:var(--accent);color:#0c0d10;padding:.35rem .65rem;border-radius:999px}
+.art-gif .badge s{opacity:.55;margin-right:.35rem}
+.art-sz{display:flex;justify-content:center;align-items:center;gap:16px}
+.art-sz .ph{width:84px;aspect-ratio:9/16;border-radius:12px;background:linear-gradient(160deg,#3a1808,#ff5e1a 80%);position:relative;box-shadow:0 0 0 3px #1d1e23,0 0 0 4px #2c2d34;overflow:hidden}
+.art-sz .ph::before{content:"";position:absolute;left:0;right:0;top:0;height:13%;background:rgba(255,64,64,.45)}
+.art-sz .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:rgba(255,64,64,.45)}
+.art-sz .ph b{position:absolute;left:7%;right:7%;top:15%;bottom:37%;border:2px dashed #3ccf8e;border-radius:4px}
+.art-sz .ph:nth-child(2){width:96px;transform:translateY(-8px)}
+.art-sz .ph:nth-child(2)::after{height:14%}
+.art-sz .ph:nth-child(2) b{bottom:16%}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="../" class="logo">AM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="./" class="on">Free tools</a></li>
+    <li class="hide-sm"><a href="../#work">Work</a></li>
+    <li class="hide-sm"><a href="../#services">Services</a></li>
+    <li><a href="../#hire" class="btn btn-primary btn-sm">Hire me</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+  <header class="t-hero">
+    <p class="label"><b>Free</b> · made by a motion designer</p>
+    <h1 style="margin-top:.8rem">Small tools for <em>people who make ads.</em></h1>
+    <p class="lede">The tools I reach for between projects, made free. They run in your browser, so your client files never leave your device.</p>
+    <div class="pills"><span class="pill"><i></i>No uploads</span><span class="pill">No sign-up, no watermark</span></div>
+  </header>
+
+  <div class="tgrid">
+    <a class="tcard" href="gif">
+      <div class="art art-gif" aria-hidden="true">
+        <div class="frames"><i style="--x:4"></i><i style="--x:24"></i><i style="--x:44"></i></div>
+        <span class="badge">.GIF</span>
+      </div>
+      <div class="txt"><span class="label">Video → GIF · Compress</span><h2>GIF maker and compressor</h2><p>Turn any clip into a sharp GIF, or shrink a heavy one. Trim it, then pick the width, frame rate and colors.</p><div class="more">Open the GIF maker →</div></div>
+    </a>
+    <a class="tcard" href="safe-zones">
+      <div class="art art-sz" aria-hidden="true"><div class="ph"><b></b></div><div class="ph"><b></b></div><div class="ph"><b></b></div></div>
+      <div class="txt"><span class="label">TikTok · Reels · Stories · Shorts</span><h2>Ad safe zone checker</h2><p>See where each app's buttons and captions sit over your ad, and download overlay templates for your edit.</p><div class="more">Check your ad →</div></div>
+    </a>
+  </div>
+
+  <div class="hire">
+    <div><h3>Need the ad itself?</h3><p>I make motion graphics and performance video ads for Meta, TikTok and YouTube, from concept to final files.</p></div>
+    <a href="../#hire" class="btn btn-primary">Hire me →</a>
+  </div>
+
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="../">Back to the portfolio</a></span></footer>
+</main>
+</body>
+</html>
