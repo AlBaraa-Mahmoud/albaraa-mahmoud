@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <style>html{background:#0c0d10;color-scheme:dark}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action https://formspree.io; upgrade-insecure-requests">
 <title>AlBaraa Mahmoud — Senior Motion Designer & Video Producer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +19,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0c0d10">
 <meta name="google-site-verification" content="23s8JRS8vwgurHsMVJ-cm5zwba0JCdTBC86bJhaqujw">
-<meta name="description" content="AlBaraa Mahmoud — Senior Motion Designer & Video Producer with 7+ years of experience. Motion graphics, 2D/3D animation, UGC & CTV performance ads, brand films, and video editing services for global brands and agencies.">
-<meta name="keywords" content="motion designer, motion graphics, video producer, motion graphics services, video editing services, after effects, cinema 4D, animation, Cairo, Egypt, remote, UGC ads, CTV, performance marketing, brand films, Lottie animation">
+<meta name="description" content="AlBaraa Mahmoud — Senior Motion Designer & Video Producer with 7+ years of experience. Motion graphics, 2D/3D animation, UGC & CTV performance ads, brand films, AI video production, and game development for global brands and agencies.">
+<meta name="keywords" content="motion designer, motion graphics, video producer, motion graphics services, video editing services, after effects, cinema 4D, animation, Cairo, Egypt, remote, UGC ads, CTV, performance marketing, brand films, Lottie animation, AI video, AI generated ads, game development, game art, game trailers">
 <meta name="author" content="AlBaraa Mahmoud">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://albaraa-mahmoud.com">
@@ -56,7 +58,7 @@
     "https://www.behance.net/albaraa-mahmoud",
     "https://github.com/AlBaraa-Mahmoud"
   ],
-  "knowsAbout": ["Motion Graphics", "2D/3D Animation", "Video Production", "After Effects", "Cinema 4D", "UGC Ads", "CTV Creatives"],
+  "knowsAbout": ["Motion Graphics", "2D/3D Animation", "Video Production", "After Effects", "Cinema 4D", "UGC Ads", "CTV Creatives", "AI Video Production", "Game Development", "Game Art"],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Motion Design & Video Production Services",
@@ -319,6 +321,80 @@
      itself is narrower. On mobile (grid collapses to one 1fr column) that let this
      row's text column stay content-wide instead of the actual column width,
      pushing paragraphs off the right edge of the screen. */
+  .nw-intro { max-width: 640px; margin-bottom: 2.5rem; }
+  .nw-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .nw-grid > * { min-width: 0; }
+  .nw-card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.3s ease, transform 0.3s ease; }
+  .nw-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .nw-card .video-wrap { padding-bottom: 0; height: auto; aspect-ratio: 9/16; }
+  .nw-card.nw-wide { grid-column: span 2; }
+  .nw-card.nw-wide .video-wrap { aspect-ratio: auto; flex: 1 1 auto; min-height: 220px; }
+  .nw-card .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+  .nw-poster { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 1rem; background: radial-gradient(120% 80% at 20% 0%, rgba(255,94,26,0.28) 0%, rgba(255,94,26,0) 60%), linear-gradient(180deg, #1b1c21 0%, #0c0d10 100%); }
+  .nw-poster-tag { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; }
+  .nw-poster-title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: var(--text); }
+  .nw-card .work-info { padding: 1rem 1.1rem 1.2rem; }
+  .nw-card.nw-game { grid-column: 1 / -1; flex-direction: row; }
+  .nw-game-visual { position: relative; flex: 0 0 42%; min-height: 240px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 1.2rem; background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 10px, rgba(255,255,255,0) 10px 20px), radial-gradient(90% 120% at 0% 100%, rgba(255,94,26,0.32) 0%, rgba(255,94,26,0) 60%), linear-gradient(180deg, #16171c 0%, #0a0b0d 100%); border-right: 1px solid var(--border); }
+  .nw-game-redact { display: flex; flex-direction: column; gap: 0.55rem; }
+  .nw-game-redact span { display: block; height: 1.6rem; background: var(--text); border-radius: 3px; }
+  .nw-game-redact span:nth-child(2) { width: 62%; height: 1.1rem; background: var(--accent); }
+  .nw-game-stamp { align-self: flex-start; font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0.3rem 0.55rem; }
+  .nw-game .work-info { display: flex; flex-direction: column; justify-content: center; padding: 1.6rem 1.8rem; }
+  .nw-game .work-title { font-size: 1.6rem; }
+  .nw-game-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .nw-game-meta span { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.7rem; }
+  @media (max-width: 640px) { .nw-card.nw-game { flex-direction: column; } .nw-game-visual { flex: none; min-height: 170px; border-right: 0; border-bottom: 1px solid var(--border); } .nw-game .work-info { padding: 1.1rem; } .nw-game .work-desc { display: block; } }
+.np{position:absolute;inset:0;container-type:size;display:flex;flex-direction:column;justify-content:space-between;padding:7cqw;overflow:hidden;font-family:var(--font-display,'Plus Jakarta Sans',sans-serif)}
+.np>*{position:relative;z-index:2}
+.np-top{display:flex;justify-content:space-between;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:max(9px,4.2cqw);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.np-head{font-weight:800;line-height:.86;letter-spacing:-.05em;font-size:min(21cqw,24cqh);text-transform:uppercase}
+.np-foot{margin-top:5cqw;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono,'JetBrains Mono',monospace);font-size:max(9px,4cqw);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.np-art{position:absolute;inset:0;z-index:1;pointer-events:none}
+.np-art svg{position:absolute;width:100%;height:100%}
+.np-1{background:#ff5e1a;color:#0c0d10}
+.np-2{background:#0c0d10;color:#f2ead8}
+.np-2 .np-head{color:transparent;-webkit-text-stroke:.5cqw #f2ead8}
+.np-2 .np-head b{color:#ff5e1a;-webkit-text-stroke:0}
+.np-3{background:#f2ead8;color:#0f3b2a}
+.np-3 .np-art{inset:auto;top:17%;right:7%;width:54%;height:40%}
+@container (orientation:landscape){.np-3 .np-art{top:22%;width:38%;height:56%}}
+.np-head{max-width:100%}
+.np-4{background:#120d1d;color:#f2f2f3}
+.np-4::before,.np-4::after{content:"";position:absolute;left:0;right:0;height:11%;background:#000;z-index:1}
+.np-4::before{top:0}.np-4::after{bottom:0}
+.np-4 .np-top{color:#c9a7ff}
+.np-4 .np-head b{color:#ff5e1a}
+.np-tick{animation:npTick 2.4s ease-in-out infinite}
+.np-spin{transform-origin:50% 50%;animation:npSpin 14s linear infinite}
+.np-rise{animation:npRise 2.8s ease-in-out infinite alternate}
+@keyframes npTick{0%,100%{transform:translateX(0)}50%{transform:translateX(3%)}}
+@keyframes npSpin{to{transform:rotate(360deg)}}
+@keyframes npRise{from{transform:translateY(4%)}to{transform:translateY(-4%)}}
+@media (prefers-reduced-motion:reduce){.np-tick,.np-spin,.np-rise{animation:none}}
+/* small corner play button on poster cards */
+.video-wrap:has(.np) .video-play-btn{top:auto;left:auto;right:6%;bottom:5%;transform:none;width:44px;height:44px;background:#0c0d10;z-index:3}
+.video-wrap:has(.np-2) .video-play-btn,.video-wrap:has(.np-4) .video-play-btn{background:#ff5e1a}
+.video-wrap:has(.np):hover .video-play-btn{transform:scale(1.08)}
+.video-wrap:has(.np) .video-play-btn svg{width:16px;height:16px}
+/* R12: poster graphic sits in its own band between the label and the headline, so no text ever overlaps it */
+.np-top{order:1;gap:3cqw;font-size:max(8px,4cqw)}
+.np>div:last-child{order:3}
+.np .np-art{position:relative;inset:auto;top:auto;right:auto;width:auto;height:auto;order:2;flex:1 1 auto;min-height:0;margin:4cqw 0;z-index:1}
+@container (orientation:landscape){.np-3 .np-art{top:auto;width:auto;height:auto}}
+.np .np-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.np-tick,.np-spin,.np-rise{transform-box:fill-box}
+.np-spin{transform-origin:center}
+.np-foot span{display:inline-flex;align-items:center;padding:.6em 1em;border-radius:999px;transition:transform .2s}
+.np-1 .np-foot span{background:#0c0d10;color:#ff5e1a}
+.np-2 .np-foot span,.np-4 .np-foot span{background:#ff5e1a;color:#0c0d10}
+.np-3 .np-foot span{background:#0f3b2a;color:#f2ead8}
+@container (max-width:200px){.np-4 .np-head{font-size:14cqw!important}}
+.video-wrap:has(.np) .video-play-btn{display:none}
+.video-wrap:has(.np):hover .np-foot span{transform:scale(1.06)}
+
+  @media (max-width: 1100px) { .nw-grid { grid-template-columns: repeat(4, 1fr); } .nw-card.nw-wide { grid-column: span 4; } .nw-card.nw-wide .video-wrap { aspect-ratio: 16/9; flex: none; min-height: 0; } }
+  @media (max-width: 640px) { .nw-grid { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; } .nw-card.nw-wide { grid-column: span 2; } .nw-poster-title { font-size: 0.95rem; } .nw-card .work-desc { display: none; } }
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
   .about-grid > * { min-width: 0; }
   .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 2rem; }
@@ -493,7 +569,7 @@ window.scrollTo(0, 0);
     <div class="hero-content">
       <div class="hero-tag">Senior Motion Designer & Video Producer</div>
       <h1 class="hero-name">AlBaraa<br><span>Mahmoud</span></h1>
-      <p class="hero-sub">7+ years crafting motion graphics, animation, and performance-driven video content for global brands and digital campaigns.</p>
+      <p class="hero-sub">7+ years crafting motion graphics, animation, and performance-driven video for global brands. Now also building games and AI-made films.</p>
       <div class="hero-fan" aria-hidden="true">
         <div class="hero-fan-card" style="transform: translateY(17px) rotate(-10deg); z-index:6;"><img src="images/work/work-1.jpg" alt="" loading="lazy"></div>
         <div class="hero-fan-card" style="transform: translateY(6px) rotate(-6deg); z-index:5; margin-left:-27px;"><img src="images/work/work-2.jpg" alt="" loading="lazy"></div>
@@ -503,7 +579,7 @@ window.scrollTo(0, 0);
         <div class="hero-fan-card" style="transform: translateY(17px) rotate(10deg); z-index:1; margin-left:-32px;"><img src="images/work/work-6.jpg" alt="" loading="lazy"></div>
       </div>
       <div class="hero-ctas">
-        <a href="https://vimeo.com/albaraamahmoud" target="_blank" class="btn btn-primary">View Vimeo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:6px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="https://vimeo.com/albaraamahmoud" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Vimeo <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:6px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
         <a href="#contact" class="btn btn-outline">Get in Touch <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:6px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
       <div class="hero-stats">
@@ -520,6 +596,9 @@ window.scrollTo(0, 0);
     <span class="marquee-item">Lottie</span>
     <span class="marquee-item">Adobe Firefly</span>
     <span class="marquee-item">Runway AI</span>
+    <span class="marquee-item">Kling AI</span>
+    <span class="marquee-item">AI Video</span>
+    <span class="marquee-item">Game Development</span>
     <span class="marquee-item">Motion Graphics</span>
     <span class="marquee-item">2D/3D Animation</span>
     <span class="marquee-item">CTV Creatives</span>
@@ -532,6 +611,9 @@ window.scrollTo(0, 0);
     <span class="marquee-item">Lottie</span>
     <span class="marquee-item">Adobe Firefly</span>
     <span class="marquee-item">Runway AI</span>
+    <span class="marquee-item">Kling AI</span>
+    <span class="marquee-item">AI Video</span>
+    <span class="marquee-item">Game Development</span>
     <span class="marquee-item">Motion Graphics</span>
     <span class="marquee-item">2D/3D Animation</span>
     <span class="marquee-item">CTV Creatives</span>
@@ -686,12 +768,107 @@ window.scrollTo(0, 0);
   </div>
 
   <div class="work-cta-row" style="text-align:center; margin-top: 2.5rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-    <a href="https://vimeo.com/albaraamahmoud" target="_blank" class="btn btn-outline">View on Vimeo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-    <a href="https://www.behance.net/albaraa-mahmoud" target="_blank" class="btn btn-outline">View on Behance <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="https://vimeo.com/albaraamahmoud" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View on Vimeo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <a href="https://www.behance.net/albaraa-mahmoud" target="_blank" rel="noopener noreferrer" class="btn btn-outline">View on Behance <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
   </div>
 </section>
 
-<section id="about" data-page-index="3" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="new-work" data-page-index="3" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+  <div class="section-label">New: Games &amp; AI</div>
+  <h2 class="section-title reveal">Now building games<br>and AI-made films.</h2>
+  <p class="about-text nw-intro" style="color: var(--muted);">Alongside client motion work, I now develop games and direct AI-generated video from first prompt to final cut, using Kling, Runway, Firefly and Higgsfield, finished in After Effects and Premiere.</p>
+  <div class="nw-grid reveal-stagger">
+    <div class="nw-card nw-game">
+      <div class="nw-game-visual" aria-hidden="true">
+        <span class="nw-game-stamp">Classified until launch</span>
+        <div class="nw-game-redact"><span></span><span></span></div>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">Original game · In development</div>
+        <div class="work-title">My first game. Coming soon.</div>
+        <div class="work-desc">A game I'm designing and building end to end: game design, art direction, 3D assets, motion and code. The name and trailer arrive at launch.</div>
+        <div class="nw-game-meta"><span>Status: in development</span><span>Reveal: at launch</span></div>
+      </div>
+    </div>
+    <div class="nw-card nw-wide">
+      <div class="video-wrap" data-local-video="media/signal-form.mp4">
+        <img class="video-thumb" src="images/work/signal-form.jpg" alt="SIGNAL / FORM motion study opening frame" loading="lazy" width="1280" height="720">
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-assisted · Code-driven motion</div>
+        <div class="work-title">SIGNAL / FORM</div>
+        <div class="work-desc">An original motion study rendered entirely from code: kinetic type, an orbital field, and a data-led finish. <a href="https://github.com/AlBaraa-Mahmoud/signal-form-motion-study" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">Source on GitHub</a></div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="np np-1" aria-hidden="true">
+  <div class="np-art"><svg viewBox="10 38 86 52" preserveAspectRatio="xMidYMid meet"><g class="np-tick"><rect x="14" y="44" width="78" height="40" rx="4" fill="#0c0d10"/><circle cx="66" cy="44" r="4" fill="#ff5e1a"/><circle cx="66" cy="84" r="4" fill="#ff5e1a"/><line x1="66" y1="50" x2="66" y2="78" stroke="#ff5e1a" stroke-width="1" stroke-dasharray="2 2"/><text x="20" y="58" font-family="monospace" font-size="5" fill="#ff5e1a">BOARDING</text><text x="20" y="70" font-family="sans-serif" font-weight="800" font-size="10" fill="#f2ead8">CAI → ???</text><g fill="#f2ead8"><rect x="72" y="54" width="1.5" height="20"/><rect x="75" y="54" width="3" height="20"/><rect x="80" y="54" width="1" height="20"/><rect x="83" y="54" width="2.5" height="20"/><rect x="87" y="54" width="1.5" height="20"/></g></g></svg></div>
+  <div class="np-top"><span>File 01</span><span>AI Animation</span></div>
+  <div><div class="np-head">Pack<br>light.</div><div class="np-foot"><span>&#9654; Press play</span></div></div>
+</div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/1rhM1J_WE98ARQvgdzCkMCZKul0dcT6gY/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-generated animation</div>
+        <div class="work-title">Travel Raffle</div>
+        <div class="work-desc">Fully AI-assisted visuals, directed and edited end-to-end for a travel promo campaign.</div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="np np-2" aria-hidden="true">
+  <div class="np-art"><svg viewBox="-4 52 102 52" preserveAspectRatio="xMaxYMid meet"><g class="np-tick" stroke="#ff5e1a" stroke-linecap="round"><line x1="-80" y1="70" x2="60" y2="70" stroke-width="1.2"/><line x1="-80" y1="76" x2="45" y2="76" stroke-width=".8"/><line x1="-80" y1="82" x2="70" y2="82" stroke-width="1.6"/><line x1="-80" y1="88" x2="38" y2="88" stroke-width=".6"/></g><circle cx="72" cy="78" r="9" fill="#f2ead8"/><circle cx="72" cy="78" r="16" fill="none" stroke="#f2ead8" stroke-opacity=".25"/><circle cx="72" cy="78" r="24" fill="none" stroke="#f2ead8" stroke-opacity=".12"/></svg></div>
+  <div class="np-top"><span>File 02</span><span>AI Automotive</span></div>
+  <div><div class="np-head">Hold<br><b>on.</b></div><div class="np-foot"><span>&#9654; Press play</span></div></div>
+</div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/19mBnMmCYtnYdSCJxs834-2APRgPwJx4r/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-generated automotive ad</div>
+        <div class="work-title">Jetour</div>
+        <div class="work-desc">AI-generated car visuals, directed and cut into a polished short-form ad.</div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="np np-3" aria-hidden="true">
+  <div class="np-art"><svg viewBox="12 26 76 80" preserveAspectRatio="xMaxYMid meet"><g class="np-rise"><g fill="#1f7a4d"><rect x="16" y="88" width="14" height="14" rx="2"/><rect x="34" y="78" width="14" height="24" rx="2"/><rect x="52" y="64" width="14" height="38" rx="2"/></g><rect x="70" y="46" width="14" height="56" rx="2" fill="#ff5e1a"/><circle cx="77" cy="36" r="6" fill="none" stroke="#0f3b2a" stroke-width="1.6"/></g></svg></div>
+  <div class="np-top"><span>File 03</span><span>AI Ad · Arabic</span></div>
+  <div><div class="np-head" style="font-size:min(19cqw,24cqh)">Plan<br>big.</div><div class="np-foot"><span>&#9654; Press play</span></div></div>
+</div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/11VqEEWAdA_4nJoS7WORYYUIczvxNqBYy/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI-generated fintech ad</div>
+        <div class="work-title">Mool</div>
+        <div class="work-desc">A short Arabic ad for a money-planning app, made with AI visuals and voice.</div>
+      </div>
+    </div>
+    <div class="nw-card">
+      <div class="video-wrap">
+        <div class="np np-4" aria-hidden="true">
+  <div class="np-art"><svg viewBox="26 54 48 48" preserveAspectRatio="xMidYMid meet"><g class="np-spin"><circle cx="50" cy="78" r="22" fill="none" stroke="#c9a7ff" stroke-opacity=".5" stroke-width="1"/><circle cx="50" cy="78" r="3" fill="#c9a7ff"/><g fill="none" stroke="#c9a7ff" stroke-opacity=".8"><circle cx="50" cy="66" r="5"/><circle cx="60.4" cy="84" r="5"/><circle cx="39.6" cy="84" r="5"/></g></g></svg></div>
+  <div class="np-top" style="margin-top:9%"><span>File 04</span><span>AI Cinematic</span></div>
+  <div><div class="np-head" style="font-size:min(16cqw,20cqh)">Lights.<br>Camera.<br><b>AI.</b></div><div class="np-foot" style="margin-bottom:9%"><span>&#9654; Press play</span></div></div>
+</div>
+        <div class="video-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+        <template class="video-embed-src">https://drive.google.com/file/d/1MrOGMlm6I_JyY1XzO_53vsyL5g4ghpes/preview</template>
+      </div>
+      <div class="work-info">
+        <div class="work-cat">AI cinematic animation</div>
+        <div class="work-title">Cinematic Animation</div>
+        <div class="work-desc">A vertical cinematic piece built from AI-generated shots and finished in post.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" data-page-index="4" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <div class="section-label">About</div>
   <div class="about-grid">
     <div>
@@ -734,7 +911,7 @@ window.scrollTo(0, 0);
   </div>
 </section>
 
-<section id="services" data-page-index="4" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="services" data-page-index="5" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <div class="section-label">Services</div>
   <h2 class="section-title reveal" style="margin-bottom:1rem;">What I can make for you.</h2>
   <p class="about-text" style="max-width:600px; margin-bottom:0;">Motion design and video production services for agencies, brands, and startups — from concept to final delivery.</p>
@@ -771,10 +948,25 @@ window.scrollTo(0, 0);
       <div class="service-title">App Promo & Product Launch</div>
       <div class="service-desc">Launch videos and app promo campaigns that turn a product into a story.</div>
     </button>
+    <button type="button" class="service-item" onclick="selectService('AI Video Production')">
+      <span class="service-num">07</span>
+      <div class="service-title">AI Video Production</div>
+      <div class="service-desc">AI-generated ads and films directed end-to-end with Kling, Runway, Firefly, and Higgsfield, then finished by hand.</div>
+    </button>
+    <button type="button" class="service-item" onclick="selectService('Game Trailers & Game Art')">
+      <span class="service-num">08</span>
+      <div class="service-title">Game Trailers & Game Art</div>
+      <div class="service-desc">Trailers, store assets, and in-game motion from a designer who also builds games.</div>
+    </button>
+    <button type="button" class="service-item" onclick="selectService('Game Development')">
+      <span class="service-num">09</span>
+      <div class="service-title">Game Development</div>
+      <div class="service-desc">Game prototypes and builds with motion, feel, and polish designed in from the start.</div>
+    </button>
   </div>
 </section>
 
-<section id="experience" data-page-index="5" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="experience" data-page-index="6" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <h2 class="section-label reveal" style="font-weight:400;">Experience</h2>
   <div class="exp-list reveal-stagger">
     <div class="exp-item">
@@ -828,36 +1020,38 @@ window.scrollTo(0, 0);
   </div>
 </section>
 
-<section id="contact" data-page-index="6" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
+<section id="contact" data-page-index="7" style="min-height: 100vh; display: flex; flex-direction: column; justify-content: center;">
   <div class="section-label">Contact</div>
   <div class="contact-inner">
     <div>
       <h2 class="section-title reveal">Let's make something great together.</h2>
       <p style="color: var(--muted); font-size: 1rem; margin-top: 1rem;">Open to remote full-time roles, freelance projects, and creative collaborations worldwide.</p>
       <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem;">
-        <a href="https://linkedin.com/in/albaraamahmoud" target="_blank" class="contact-link"><span>LinkedIn</span>linkedin.com/in/albaraamahmoud<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-        <a href="https://vimeo.com/albaraamahmoud" target="_blank" class="contact-link"><span>Vimeo</span>vimeo.com/albaraamahmoud<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
-        <a href="https://www.behance.net/albaraa-mahmoud" target="_blank" class="contact-link"><span>Behance</span>behance.net/albaraa-mahmoud<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a href="https://linkedin.com/in/albaraamahmoud" target="_blank" rel="noopener noreferrer" class="contact-link"><span>LinkedIn</span>linkedin.com/in/albaraamahmoud<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a href="https://vimeo.com/albaraamahmoud" target="_blank" rel="noopener noreferrer" class="contact-link"><span>Vimeo</span>vimeo.com/albaraamahmoud<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a href="https://www.behance.net/albaraa-mahmoud" target="_blank" rel="noopener noreferrer" class="contact-link"><span>Behance</span>behance.net/albaraa-mahmoud<span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
       </div>
     </div>
-    <form action="https://formspree.io/f/xjybpgdp" method="POST" style="display:flex; flex-direction:column; gap:1rem;">
+    <form action="https://formspree.io/f/xjybpgdp" method="POST" style="display:flex; flex-direction:column; gap:1rem; position:relative;">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <input type="hidden" name="_subject" value="New message from albaraa-mahmoud.com">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
         <div style="display:flex; flex-direction:column; gap:0.4rem;">
           <label style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em;">Name</label>
-          <input type="text" name="name" placeholder="Your name" required style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+          <input type="text" name="name" placeholder="Your name" required maxlength="100" autocomplete="name" style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
         </div>
         <div style="display:flex; flex-direction:column; gap:0.4rem;">
           <label style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em;">Email</label>
-          <input type="email" name="email" placeholder="your@email.com" required style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+          <input type="email" name="email" placeholder="your@email.com" required maxlength="254" autocomplete="email" style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:0.4rem;">
         <label style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em;">Phone</label>
-        <input type="tel" name="phone" placeholder="+1 234 567 890" style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+        <input type="tel" name="phone" placeholder="+1 234 567 890" maxlength="30" autocomplete="tel" pattern="[0-9+\(\)\-\s\.]{6,30}" title="Digits, spaces, + - ( ) only" style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
       </div>
       <div style="display:flex; flex-direction:column; gap:0.4rem;">
         <label style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent); text-transform:uppercase; letter-spacing:0.1em;">Message</label>
-        <textarea name="message" placeholder="Tell me about your project..." rows="4" required style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; resize:vertical; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+        <textarea name="message" placeholder="Tell me about your project..." rows="4" required minlength="10" maxlength="4000" style="background:var(--surface); border:1px solid var(--border); color:var(--text); padding:0.85rem 1rem; font-family:var(--font-display); font-size:0.9rem; outline:none; resize:vertical; transition:border-color 0.2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Send Message <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
     </form>
@@ -920,8 +1114,9 @@ window.scrollTo(0, 0);
 (function(){
   document.querySelectorAll('.video-wrap').forEach(function(wrap){
     var tmpl = wrap.querySelector('.video-embed-src');
-    if(!tmpl) return;
-    var src = (tmpl.content ? tmpl.content.textContent : tmpl.textContent).trim();
+    var localSrc = wrap.getAttribute('data-local-video');
+    if(!tmpl && !localSrc) return;
+    var src = localSrc || (tmpl.content ? tmpl.content.textContent : tmpl.textContent).trim();
     var titleEl = wrap.parentElement.querySelector('.work-title');
     var title = titleEl ? titleEl.textContent.trim() : 'Video';
     var originalHTML = wrap.innerHTML;
@@ -929,6 +1124,16 @@ window.scrollTo(0, 0);
     wrap.setAttribute('tabindex', '0');
     wrap.setAttribute('aria-label', 'Play video: ' + title);
     function play(){
+      if(wrap.classList.contains('is-playing')) return;
+      if(localSrc){
+        var vid = document.createElement('video');
+        vid.src = src; vid.controls = true; vid.autoplay = true; vid.muted = true; vid.playsInline = true; vid.loop = true;
+        vid.setAttribute('aria-label', title);
+        wrap.innerHTML = '';
+        wrap.appendChild(vid);
+        wrap.classList.add('is-playing');
+        return;
+      }
       var iframe = document.createElement('iframe');
       iframe.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1';
       iframe.title = title;
@@ -1052,7 +1257,7 @@ function selectService(serviceName){
 }
 (function(){
   var params = new URLSearchParams(window.location.search);
-  var service = params.get('service');
+  var service = (params.get('service') || '').replace(/[\u0000-\u001f\u007f<>]/g, '').trim().slice(0, 60);
   if(service){
     selectService(service);
   }
