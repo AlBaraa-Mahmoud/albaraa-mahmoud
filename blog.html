@@ -453,7 +453,7 @@
   // moving between sections within a single page. Any browser without working
   // fetch/DOMParser (or any response missing #page-content) falls back to a normal
   // full navigation, so this is purely additive — nothing breaks if it can't run.
-  var KNOWN_PAGES = ['index.html', 'services.html', 'case-studies.html', 'blog.html'];
+  var KNOWN_PAGES = ['services.html', 'case-studies.html', 'blog.html']; // the home page has its own layout and loads in full
   var content = document.getElementById('page-content');
   // Browsers block fetch() against file:// URLs for security (no CORS story for
   // local files) — opening this site by double-clicking the HTML file instead of

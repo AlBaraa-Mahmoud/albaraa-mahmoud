@@ -1,0 +1,29 @@
+# .github/workflows/medium.yml — adds new Medium stories (and a copy of each cover) to the site every 6 hours
+name: Sync Medium articles
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: medium-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 scripts/fetch_medium.py data/articles.json
+      - name: Commit if changed
+        run: |
+          git add -N images/articles 2>/dev/null || true
+          if ! git diff --quiet -- data/articles.json images/articles; then
+            git config user.name "medium-sync"
+            git config user.email "medium-sync@users.noreply.github.com"
+            git add data/articles.json images/articles
+            git commit -m "Update Medium articles"
+            git push
+          fi
