@@ -1152,7 +1152,7 @@ h1,h2,h3,.h2,.display{line-height:1.25}
     <div class="sec-head rv">
       <div>
         <div class="label eyebrow">جديد: ألعاب وذكاء اصطناعي</div>
-        <h2>الآن أصنع ألعابًا<br>و <em>وأفلامًا بالذكاء الاصطناعي.</em></h2>
+        <h2>الآن أصنع ألعابًا<br>و <em>أفلامًا بالذكاء الاصطناعي.</em></h2>
       </div>
       <p>إلى جانب أعمال الموشن للعملاء، أطوّر الآن ألعابًا وأُخرج فيديوهات بالذكاء الاصطناعي من أول برومبت حتى النسخة النهائية، باستخدام Kling وRunway وFirefly وHiggsfield، مع التشطيب في After Effects وPremiere.</p>
     </div>
@@ -1366,7 +1366,7 @@ h1,h2,h3,.h2,.display{line-height:1.25}
     <div class="cta rv">
       <div>
         <div class="label eyebrow">تواصل</div>
-        <h2 style="margin-top:1rem">عندك مشروع<br>or a <em>وظيفة؟</em></h2>
+        <h2 style="margin-top:1rem">عندك مشروع<br>أو <em>وظيفة؟</em></h2>
         <p>متاح لوظائف دوام كامل عن بُعد، ومشاريع فريلانس، وتعاونات إبداعية حول العالم.</p>
         <a href="#hire" class="btn btn-primary" data-goto="br">أرسل رسالة ←</a>
       </div>
@@ -1428,7 +1428,7 @@ document.querySelectorAll('.index li[data-play],.case-play[data-play]').forEach(
  var box=document.getElementById('arts'),list=document.getElementById('artsList'),more=document.getElementById('artsMore');if(!box)return;
  var LINKS=['medium.com','elbaraaa2.medium.com','albaraa-mahmoud.com'],IMGS=['cdn-images-1.medium.com','miro.medium.com'];
  function okUrl(u,hosts){try{var x=new URL(u);return x.protocol==='https:'&&hosts.indexOf(x.hostname)>-1?x.origin+x.pathname:''}catch(e){return ''}}
- function fmt(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return '';return ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+(+m[3])+', '+m[1]}
+ function fmt(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return '';return (+m[3])+' '+['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][+m[2]-1]+' '+m[1]}
  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt)e.textContent=txt;return e}
  function anchor(c,link){var a=el('a',c);a.href=link;a.target='_blank';a.rel='noopener noreferrer';return a}
  fetch('data/articles.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
