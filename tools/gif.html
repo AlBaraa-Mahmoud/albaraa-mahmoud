@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; connect-src 'self' blob: data:; upgrade-insecure-requests">
+<title>Video to GIF Converter and GIF Compressor: Free, Private, In Your Browser</title>
+<meta name="description" content="Turn a video into a sharp GIF or shrink a heavy GIF, free. Trim, resize, pick the frame rate and colors. Runs in your browser, so your files never leave your device.">
+<link rel="canonical" href="https://albaraa-mahmoud.com/tools/gif">
+<meta property="og:title" content="Free Video to GIF Converter and GIF Compressor">
+<meta property="og:description" content="Make a GIF from any clip or compress a heavy GIF. Private: everything runs in your browser.">
+<meta property="og:url" content="https://albaraa-mahmoud.com/tools/gif">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albaraa-mahmoud.com/portfolio_og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="tools.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video to GIF converter and GIF compressor","url":"https://albaraa-mahmoud.com/tools/gif","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"AlBaraa Mahmoud","url":"https://albaraa-mahmoud.com"}}</script>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="../" class="logo">AM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="./" class="on">Free tools</a></li>
+    <li class="hide-sm"><a href="../#work">Work</a></li>
+    <li class="hide-sm"><a href="../#services">Services</a></li>
+    <li><a href="../#hire" class="btn btn-primary btn-sm">Hire me</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+  <header class="t-hero">
+    <div class="crumb"><a href="./">Free tools</a> / GIF maker</div>
+    <h1>Video to GIF, and <em>GIF compressor.</em></h1>
+    <p class="lede">Make a sharp GIF from any clip, or shrink a heavy GIF until it fits Slack, email or your site. Trim, resize and pick the frame rate and colors.</p>
+    <div class="pills"><span class="pill"><i></i>Your files never leave your device</span><span class="pill">Free, no sign-up, no watermark</span></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Mode">
+    <button type="button" role="tab" class="on" data-mode="video" aria-selected="true">Video → GIF</button>
+    <button type="button" role="tab" data-mode="gif" aria-selected="false">Compress a GIF</button>
+  </div>
+
+  <div class="work">
+    <section aria-label="Your file">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="video/*" aria-label="Choose a file">
+        <div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <b id="dropTitle">Drop a video here</b>
+          <span id="dropSub">or click to choose. MP4, MOV or WebM.</span>
+        </div>
+      </label>
+      <div class="stage" id="stage" hidden>
+        <video id="vid" playsinline muted controls hidden></video>
+        <img id="srcImg" alt="Your original GIF" hidden>
+        <div class="filebar"><b id="fname"></b><span id="fmeta"></span><button type="button" class="linkbtn" id="swap">Change file</button></div>
+      </div>
+
+      <div class="result" id="result">
+        <div class="stage"><img id="outImg" alt="Your new GIF"></div>
+        <div class="stats">
+          <div><span>File size</span><b id="rSize">-</b></div>
+          <div><span id="rL2">Dimensions</span><b id="rDim">-</b></div>
+          <div><span id="rL3">Frames</span><b id="rFrames">-</b></div>
+        </div>
+        <div class="actions"><a class="btn btn-primary" id="dl" download="animation.gif">Download GIF</a><button type="button" class="btn btn-ghost" id="again">Try other settings</button></div>
+      </div>
+    </section>
+
+    <aside class="card" aria-label="Settings">
+      <h2 id="setTitle">GIF settings</h2>
+      <div id="videoOpts">
+        <div class="field">
+          <div class="fl">Clip <output id="clipOut">0.0s to 0.0s</output></div>
+          <div class="row2">
+            <div class="num"><input type="number" id="tStart" min="0" step="0.1" value="0" aria-label="Start, seconds"><span>start s</span></div>
+            <div class="num"><input type="number" id="tEnd" min="0" step="0.1" value="0" aria-label="End, seconds"><span>end s</span></div>
+          </div>
+          <div class="row2" style="margin-top:.4rem"><button type="button" class="btn btn-ghost btn-sm" id="setStart">Start at playhead</button><button type="button" class="btn btn-ghost btn-sm" id="setEnd">End at playhead</button></div>
+        </div>
+        <div class="field"><div class="fl">Frame rate</div><div class="seg" id="fps"><button type="button" data-v="8">8</button><button type="button" data-v="10">10</button><button type="button" data-v="12" class="on">12</button><button type="button" data-v="15">15</button><button type="button" data-v="20">20</button><button type="button" data-v="25">25</button><button type="button" data-v="30">30</button></div></div>
+        <div class="field"><div class="fl">Width</div><div class="seg" id="vwidth"><button type="button" data-v="320">320</button><button type="button" data-v="480" class="on">480</button><button type="button" data-v="640">640</button><button type="button" data-v="800">800</button><button type="button" data-v="1080">1080</button><button type="button" data-v="0">Original</button></div></div>
+      </div>
+      <div id="gifOpts" hidden>
+        <div class="field"><div class="fl">Size <output id="scaleOut">100%</output></div><div class="seg" id="gscale"><button type="button" data-v="1" class="on">100%</button><button type="button" data-v="0.75">75%</button><button type="button" data-v="0.5">50%</button><button type="button" data-v="0.33">33%</button></div></div>
+        <div class="field"><div class="fl">Frames</div><div class="seg" id="gskip"><button type="button" data-v="1" class="on">Keep all</button><button type="button" data-v="2">Every 2nd</button><button type="button" data-v="3">Every 3rd</button></div></div>
+      </div>
+      <div class="field"><div class="fl">Colors</div><div class="seg" id="colors"><button type="button" data-v="256" class="on">256</button><button type="button" data-v="128">128</button><button type="button" data-v="64">64</button><button type="button" data-v="32">32</button></div></div>
+      <label class="toggle"><input type="checkbox" id="opt" checked><span>Smaller file<small>Reuses pixels that barely change between frames.</small></span></label>
+      <label class="toggle"><input type="checkbox" id="loop" checked><span>Loop forever</span></label>
+      <div class="est"><span>Output</span><b id="est">Add a file to start</b></div>
+      <p class="warn" id="warn"></p>
+      <button type="button" class="btn btn-primary go" id="go" disabled>Make GIF</button>
+      <button type="button" class="btn btn-ghost go" id="stop" hidden>Stop</button>
+      <div class="prog" id="prog"><i id="progBar"></i></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+
+  <section class="sec">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Add your file</b><p>Drop a video to turn into a GIF, or a GIF you want smaller. It opens right in this page.</p></li>
+      <li><b>Pick the look</b><p>Trim the clip, then set the width, frame rate and colors. The estimate updates as you go.</p></li>
+      <li><b>Download</b><p>The GIF is built on your device. Short clips take seconds; long or full-size ones take a few minutes. Compare the size, then save it.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <details><summary>Are my files uploaded anywhere?</summary><p>No. The GIF is made by code running in your browser. Your video or GIF is never sent to a server, so it's safe for client work under NDA.</p></details>
+    <details><summary>How do I make the GIF smaller?</summary><p>Lower the width first, then the frame rate. 480 px at 12 fps is a good start for most screens; use 1080 or Original when you need full quality. Fewer colors also helps, and works best for flat graphics and UI. Keep "Smaller file" on.</p></details>
+    <details><summary>What's the best frame rate for a GIF?</summary><p>10 to 15 fps feels smooth for most motion. Go up to 20 or 25 only for short, fast clips, because each extra frame adds size.</p></details>
+    <details><summary>Is there a length or size limit?</summary><p>You can make GIFs up to 2 minutes long and up to the video's original width (1920 px at most). Long or full-size GIFs get very large, often tens of megabytes, so check where it will be used. For long clips, a lower frame rate keeps the file manageable.</p></details>
+  </section>
+
+  <div class="hire">
+    <div><h3>Need this made for you?</h3><p>I make motion graphics, ads and GIFs for brands and agencies, from concept to final files.</p></div>
+    <a href="../#hire" class="btn btn-primary">Hire me →</a>
+  </div>
+
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="./">All free tools</a> · <a href="safe-zones">Ad safe zones</a> · <a href="video-size">Video size calculator</a> · <a href="lottie">Lottie previewer</a> · <a href="js/THIRD-PARTY-NOTICES.txt">Open-source notices</a></span></footer>
+</main>
+<script src="js/gif.js"></script>
+</body>
+</html>

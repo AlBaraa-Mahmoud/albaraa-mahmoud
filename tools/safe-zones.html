@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; connect-src 'self' blob: data:; upgrade-insecure-requests">
+<title>Ad Safe Zone Checker for TikTok, Reels, Stories and Shorts (Free)</title>
+<meta name="description" content="See where TikTok, Instagram and Facebook Reels, Stories and YouTube Shorts cover your ad with buttons and captions. Drop a video or image, check the safe zones and download overlay templates. Private, in your browser.">
+<link rel="canonical" href="https://albaraa-mahmoud.com/tools/safe-zones">
+<meta property="og:title" content="Free Ad Safe Zone Checker: TikTok, Reels, Stories, Shorts">
+<meta property="og:description" content="Preview your ad under each app's buttons and captions, and download 1080×1920 safe zone overlays. Runs in your browser.">
+<meta property="og:url" content="https://albaraa-mahmoud.com/tools/safe-zones">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albaraa-mahmoud.com/portfolio_og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="tools.css">
+<style>
+.sz-top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.sz-top .tabs{margin:0}
+.view{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);gap:1.2rem;align-items:start}
+@media(max-width:900px){.view{grid-template-columns:1fr}}
+.phones{display:flex;justify-content:center;gap:1.2rem;padding:clamp(1rem,3vw,2rem);background:radial-gradient(80% 60% at 50% 0%,rgba(255,94,26,.08),transparent 70%),var(--surface);border:1px solid var(--border);border-radius:var(--r);position:relative}
+.phones.all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem}
+@media(max-width:700px){.phones.all{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.phone{width:min(100%,340px);display:flex;flex-direction:column;gap:.55rem}
+.phones.all .phone{width:100%}
+.screen{position:relative;width:100%;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 0 0 6px #1d1e23,0 0 0 7px #2c2d34,0 30px 60px -20px rgba(0,0,0,.8)}
+.phones.all .screen{border-radius:14px;box-shadow:0 0 0 4px #1d1e23,0 0 0 5px #2c2d34}
+.screen .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen.contain .media{object-fit:contain}
+.screen svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.demo{position:absolute;inset:0;background:linear-gradient(160deg,#3b4252 0%,#5c6478 45%,#8b93a7 75%,#c9cdd6 100%)}
+.demo::after{content:"Your ad here";position:absolute;left:0;right:0;top:46%;text-align:center;font-weight:800;font-size:clamp(1rem,3.2vw,1.6rem);letter-spacing:-.03em;color:#fff;opacity:.9}
+.pname{text-align:center;font-size:.78rem;font-weight:700;color:var(--muted)}
+.dropmini{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border:1.5px dashed #3a3b44;border-radius:14px;cursor:pointer;position:relative;transition:border-color .2s;margin-bottom:1rem}
+.dropmini:hover,.dropmini.over{border-color:var(--accent)}
+.dropmini input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dropmini .ico{flex:none;width:42px;height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--border);display:grid;place-items:center;color:var(--accent)}
+.dropmini b{display:block;font-size:.95rem}
+.dropmini span{font-size:.78rem;color:var(--muted)}
+.spec{list-style:none;display:grid;gap:.4rem;margin:.2rem 0 1rem}
+.spec li{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;border-bottom:1px solid var(--border);padding:.45rem 0}
+.spec li span{color:var(--muted)}
+.spec li b{font-weight:700;text-align:right}
+.note{font-size:.84rem;padding:.75rem .85rem;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:1rem;display:none}
+.note.on{display:block}
+.note.bad{border-color:rgba(255,94,26,.5);color:#ffc7ad}
+.note.good{border-color:rgba(60,207,142,.45);color:#b8f0d6}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:.9rem;justify-content:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:.35rem}
+.small{font-size:.76rem;color:var(--muted);margin-top:.8rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ad safe zone checker","url":"https://albaraa-mahmoud.com/tools/safe-zones","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"AlBaraa Mahmoud","url":"https://albaraa-mahmoud.com"}}</script>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="../" class="logo">AM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="./" class="on">Free tools</a></li>
+    <li class="hide-sm"><a href="../#work">Work</a></li>
+    <li class="hide-sm"><a href="../#services">Services</a></li>
+    <li><a href="../#hire" class="btn btn-primary btn-sm">Hire me</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+  <header class="t-hero">
+    <div class="crumb"><a href="./">Free tools</a> / Ad safe zones</div>
+    <h1>Will the app <em>cover your ad?</em></h1>
+    <p class="lede">See where TikTok, Reels, Stories and YouTube Shorts put their buttons and captions over your video, before you export. Download the overlays for After Effects, Premiere or Figma.</p>
+    <div class="pills"><span class="pill"><i></i>Your files never leave your device</span><span class="pill">Free, no sign-up</span></div>
+  </header>
+
+  <div class="sz-top">
+    <div class="tabs" role="tablist" aria-label="Placement" id="places"></div>
+    <button type="button" class="btn btn-ghost btn-sm" id="compare" aria-pressed="false">Compare all 9:16</button>
+  </div>
+
+  <div class="view">
+    <section aria-label="Preview">
+      <div class="phones" id="phones"></div>
+      <div class="legend"><span><i style="background:rgba(255,64,64,.42)"></i>Covered by the app</span><span><i style="border:2px dashed #3ccf8e"></i>Safe area</span><span><i style="background:rgba(255,255,255,.75)"></i>App buttons and text</span></div>
+    </section>
+
+    <aside class="card" aria-label="Settings">
+      <label class="dropmini" id="drop">
+        <input type="file" id="file" accept="video/*,image/*" aria-label="Choose a video or image">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <span><b id="dropTitle">Drop your ad here</b><span id="dropSub">Video or image. It stays on your device.</span></span>
+      </label>
+      <p class="note" id="fitNote" role="status" aria-live="polite"></p>
+      <h2 id="pTitle">TikTok</h2>
+      <ul class="spec" id="spec"></ul>
+      <label class="toggle"><input type="checkbox" id="tShade" checked><span>Show covered areas</span></label>
+      <label class="toggle"><input type="checkbox" id="tUi" checked><span>Show app buttons and captions</span></label>
+      <label class="toggle"><input type="checkbox" id="tSafe" checked><span>Show safe area outline</span></label>
+      <label class="toggle"><input type="checkbox" id="tFit"><span>Fit the whole file<small>Shows letterboxing instead of cropping, if the shape doesn't match.</small></span></label>
+      <div class="actions" style="margin-top:.6rem">
+        <button type="button" class="btn btn-primary" id="dlOverlay">Download overlay PNG</button>
+        <button type="button" class="btn btn-ghost" id="dlGuide">Safe area guide PNG</button>
+      </div>
+      <p class="small">Overlays are full size (for example 1080×1920) with a transparent background. Put them on top of your comp as a guide layer.</p>
+      <p class="small" id="srcNote"></p>
+    </aside>
+  </div>
+
+  <section class="sec">
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><b>Drop your ad</b><p>Add the exported video or a frame. It plays here, under each app's buttons and captions.</p></li>
+      <li><b>Check each placement</b><p>Faces, logos, prices and calls to action should sit inside the green outline, not in the red areas.</p></li>
+      <li><b>Take the guides with you</b><p>Download the overlay or the safe area guide and keep it on top of your timeline while you design.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <details><summary>What is a safe zone?</summary><p>It's the part of a vertical ad that stays visible. Each app draws its own buttons, account name, caption and call to action over the edges of the video, so text or faces placed there get covered.</p></details>
+    <details><summary>Where do these numbers come from?</summary><p>They follow each platform's published ad templates and guidance, and lean to the safe side. Apps change their layout and long captions take more room, so leave a little extra space for anything important.</p></details>
+    <details><summary>Which size should I export?</summary><p>For TikTok, Reels, Stories and Shorts, export 1080×1920 (9:16). For the Facebook and Instagram feed, 1080×1350 (4:5) takes the most room on screen.</p></details>
+    <details><summary>Is my video uploaded?</summary><p>No. The preview plays from your own device, inside this page. Nothing is sent to a server.</p></details>
+  </section>
+
+  <div class="hire">
+    <div><h3>Need ads made for every placement?</h3><p>I make performance video ads for Meta, TikTok and YouTube, built to fit each placement from the start.</p></div>
+    <a href="../#hire" class="btn btn-primary">Hire me →</a>
+  </div>
+
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="./">All free tools</a> · <a href="gif">GIF maker</a> · <a href="video-size">Video size calculator</a> · <a href="lottie">Lottie previewer</a></span></footer>
+</main>
+<script src="js/safe-zones.js"></script>
+</body>
+</html>

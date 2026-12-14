@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; connect-src 'self' blob: data:; img-src 'self' blob: data:; upgrade-insecure-requests">
+<title>Lottie Previewer and Checker: Play and Test Lottie JSON Files (Free)</title>
+<meta name="description" content="Drop a Lottie .json or .lottie file to play it, scrub frame by frame, test it on any background and catch export problems like missing images, expressions and effects. Free and private, in your browser.">
+<link rel="canonical" href="https://albaraa-mahmoud.com/tools/lottie">
+<meta property="og:title" content="Free Lottie Previewer and Checker">
+<meta property="og:description" content="Play and scrub Lottie files, test backgrounds and catch export problems before you hand them off. Runs in your browser.">
+<meta property="og:url" content="https://albaraa-mahmoud.com/tools/lottie">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albaraa-mahmoud.com/portfolio_og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="tools.css">
+<style>
+.player{position:relative;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.canvas{position:relative;display:grid;place-items:center;min-height:340px;max-height:64vh;aspect-ratio:var(--ar,1);margin:0 auto;width:100%}
+.bg-checker{background-color:#fff;background-image:linear-gradient(45deg,#e4e4e8 25%,transparent 25%,transparent 75%,#e4e4e8 75%),linear-gradient(45deg,#e4e4e8 25%,transparent 25%,transparent 75%,#e4e4e8 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.bg-dark{background:#0c0d10}.bg-white{background:#fff}
+#anim{width:100%;height:100%;position:absolute;inset:0}
+#anim svg{display:block}
+.ctl{display:flex;align-items:center;gap:.7rem;padding:.75rem 1rem;border-top:1px solid var(--border);background:var(--surface)}
+.ctl .play{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:var(--accent);color:#0c0d10;display:grid;place-items:center;cursor:pointer}
+.ctl input[type=range]{flex:1}
+.ctl output{flex:none;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:8.5ch;text-align:right}
+.drop .or{display:block;margin-top:1rem}
+.colorbtn{position:relative;overflow:hidden}
+.colorbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.small{font-size:.76rem;color:var(--muted);margin-top:.8rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lottie previewer and checker","url":"https://albaraa-mahmoud.com/tools/lottie","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"AlBaraa Mahmoud","url":"https://albaraa-mahmoud.com"}}</script>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="../" class="logo">AM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="./" class="on">Free tools</a></li>
+    <li class="hide-sm"><a href="../#work">Work</a></li>
+    <li class="hide-sm"><a href="../#services">Services</a></li>
+    <li><a href="../#hire" class="btn btn-primary btn-sm">Hire me</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap">
+  <header class="t-hero">
+    <div class="crumb"><a href="./">Free tools</a> / Lottie previewer</div>
+    <h1>Check your Lottie <em>before you hand it off.</em></h1>
+    <p class="lede">Drop a Lottie .json or .lottie file to play it, scrub it frame by frame and see it on light, dark or brand colors. It also flags the export problems that break Lottie files in apps and on the web.</p>
+    <div class="pills"><span class="pill"><i></i>Your files never leave your device</span><span class="pill">Free, no sign-up</span></div>
+  </header>
+
+  <div class="work">
+    <section aria-label="Preview">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".json,.lottie,application/json" aria-label="Choose a Lottie file">
+        <div>
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <b>Drop a Lottie file here</b>
+          <span>or click to choose. .json from Bodymovin, or .lottie.</span>
+        </div>
+      </label>
+      <button type="button" class="btn btn-ghost btn-sm" id="sample" style="margin-top:.8rem">No file? Try a sample</button>
+
+      <div class="player" id="player" hidden>
+        <div class="canvas bg-checker" id="canvas"><div id="anim" role="img" aria-label="Lottie animation preview"></div></div>
+        <div class="ctl">
+          <button type="button" class="play" id="play" aria-label="Pause"><svg id="icoPause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg id="icoPlay" hidden width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+          <input type="range" id="scrub" min="0" max="1" step="1" value="0" aria-label="Frame">
+          <output id="fr">0 / 0</output>
+        </div>
+        <div class="filebar"><b id="fname"></b><span id="fmeta"></span><button type="button" class="linkbtn" id="swap">Change file</button></div>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <aside class="card" aria-label="Settings and checks">
+      <h2>Preview</h2>
+      <div class="field"><div class="fl">Background</div>
+        <div class="seg" id="bg"><button type="button" data-v="checker" class="on">Transparent</button><button type="button" data-v="dark">Dark</button><button type="button" data-v="white">White</button><button type="button" data-v="custom" class="colorbtn">Color<input type="color" id="bgColor" value="#ff5e1a" aria-label="Pick a background color"></button></div>
+      </div>
+      <div class="field"><div class="fl">Speed</div>
+        <div class="seg" id="speed"><button type="button" data-v="0.25">0.25×</button><button type="button" data-v="0.5">0.5×</button><button type="button" data-v="1" class="on">1×</button><button type="button" data-v="1.5">1.5×</button><button type="button" data-v="2">2×</button></div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="loop" checked><span>Loop</span></label>
+
+      <h2 style="margin-top:1rem">File details</h2>
+      <ul class="kv" id="info"><li><span>Add a file to start</span><b></b></li></ul>
+
+      <h2>Checks</h2>
+      <ul class="issues" id="issues"><li>Problems with the export show here.</li></ul>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="dlPng" disabled>Download this frame (PNG)</button>
+        <button type="button" class="btn btn-ghost" id="dlJson" hidden>Download as .json</button>
+      </div>
+      <p class="small sub">The PNG is the current frame at the file's own size, with a transparent background.</p>
+    </aside>
+  </div>
+
+  <section class="sec">
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><b>Drop your Lottie</b><p>Export from After Effects with Bodymovin or LottieFiles, then drop the .json or .lottie here.</p></li>
+      <li><b>Play and scrub</b><p>Check the timing frame by frame, at different speeds, on the backgrounds it will sit on.</p></li>
+      <li><b>Fix what's flagged</b><p>Missing images, expressions, effects and 3D layers are the usual reasons a Lottie looks different in the app.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <details><summary>Why does my Lottie look different in the app?</summary><p>Lottie players support only part of After Effects. Layer effects, most expressions, 3D layers, some blend modes and images that weren't embedded are the usual causes. The checks on this page list the ones found in your file.</p></details>
+    <details><summary>Does this preview run expressions?</summary><p>No. Most Lottie players skip expressions too, so this shows what many apps will show. Bake expressions to keyframes before you export: in After Effects, select the property and use Animation, Keyframe Assistant, Convert Expression to Keyframes.</p></details>
+    <details><summary>How do I embed images in the JSON?</summary><p>In the Bodymovin export settings, open Assets and turn on Include in json. Images then travel inside the file and can't go missing.</p></details>
+    <details><summary>What's a .lottie file?</summary><p>It's a zipped Lottie (dotLottie) that can hold the animation and its images in one smaller file. This page opens it and can save the animation as a plain .json.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. The file is read and played inside this page on your device. Nothing is sent to a server.</p></details>
+  </section>
+
+  <div class="hire">
+    <div><h3>Need the animation itself?</h3><p>I design and animate Lottie files for apps and websites: icons, loaders, onboarding and UI motion, exported clean and light.</p></div>
+    <a href="../#hire" class="btn btn-primary">Hire me →</a>
+  </div>
+
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="./">All free tools</a> · <a href="gif">GIF maker</a> · <a href="video-size">Video size calculator</a> · <a href="js/THIRD-PARTY-NOTICES.txt">Open-source notices</a></span></footer>
+</main>
+<script src="js/vendor/lottie_light.min.js"></script>
+<script src="js/vendor/fflate.min.js"></script>
+<script src="js/lottie.js"></script>
+</body>
+</html>
