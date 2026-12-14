@@ -330,6 +330,9 @@ section{padding:clamp(4rem,9vw,8rem) 0}
 .signal{grid-column:span 5;min-height:420px;display:flex;flex-direction:column}
 .signal .media{position:relative;flex:1;min-height:220px;background:#000}
 .signal .media img,.signal .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chain{min-height:0}
+.chain .media{flex:none;aspect-ratio:16/9;min-height:0;width:100%}
+.chain .pbtn{width:clamp(56px,11%,92px)}
 .info{padding:1.1rem 1.2rem 1.3rem}
 .info .label{font-size:.64rem}
 .info h4{font-size:1.1rem;font-weight:700;letter-spacing:-.01em;margin-top:.35rem}
@@ -798,10 +801,10 @@ input:not([type=checkbox]):not([type=radio]),textarea{-webkit-appearance:none;ap
 @media (max-width:420px){.gp-hud{font-size:.58rem;padding:.8rem .9rem}.gp-hud .gp-x{display:none}}
 @media (prefers-reduced-motion:reduce){.gp-c.pop .gp-score{animation:none}}
 
-/* SIGNAL / FORM sits full width under the game on desktop */
+/* CHAIN explainer sits full width under the game on desktop */
 @media (min-width:1025px){
- .signal{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:340px}
- .signal .media{min-height:340px}
+ .signal{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;min-height:0}
+ .signal .media{min-height:0}
  .signal .info{display:flex;flex-direction:column;justify-content:center;padding:2rem 2.2rem}
  .signal .info h4{font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.03em}
  .signal .info p{font-size:.95rem;max-width:420px}
@@ -1135,15 +1138,12 @@ input:not([type=checkbox]):not([type=radio]),textarea{-webkit-appearance:none;ap
           </div>
         </div>
       </div>
-      <div class="rv tile signal">
-        <div class="media" id="sf">
-          <img src="images/work/signal-form.jpg" alt="SIGNAL / FORM motion study">
-          <div class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0c0d10"><path d="M8 5v14l11-7z"/></svg></div>
-        </div>
+      <div class="rv tile signal chain">
+        <div class="media np-wrap" role="button" tabindex="0" aria-label="Play CHAIN" data-embed="https://player.vimeo.com/video/1255115234?autoplay=1&amp;color=ff5e1a&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"><img class="np-img" src="https://i.vimeocdn.com/video/2237128909-038475eaf2040a285a50d0167a363a6c42edca35efd7d255919c720f7d7d5562-d_1280x720?region=us" alt="CHAIN, frame from the video" loading="lazy" decoding="async"><span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></div>
         <div class="info">
-          <div class="label">AI-assisted · Code-driven motion</div>
-          <h4>SIGNAL / FORM</h4>
-          <p>An original motion study rendered entirely from code: kinetic type, an orbital field, and a data-led finish.</p>
+          <div class="label">SaaS explainer · UI animation</div>
+          <h4>CHAIN</h4>
+          <p>An animated product explainer for CHAIN, an AI security analyst dashboard that investigates incidents and builds threat hunting reports. UI animation, motion design and video by me.</p>
         </div>
       </div>
       <div class="rv tile mys">
@@ -1370,11 +1370,6 @@ input:not([type=checkbox]):not([type=radio]),textarea{-webkit-appearance:none;ap
 <a href="#hire" class="fab-hire" id="fabHire"><i></i>Hire me</a>
 <div class="cur" id="cur"></div><div class="cur-ring" id="ring"></div>
 <script>
-document.getElementById('sf').addEventListener('click',function(){
-  if(this.querySelector('video'))return;
-  var v=document.createElement('video');v.src='media/signal-form.mp4';v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.controls=true;
-  this.innerHTML='';this.appendChild(v);
-});
 // R23: no autoplay loop for reduced motion
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('.ic-vid').forEach(function(v){v.removeAttribute('autoplay');v.pause()});
 // R26: AI tiles play their video in place only; a cover sits over the player's pop-out button
