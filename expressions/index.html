@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'none'; upgrade-insecure-requests">
+<title>After Effects Expressions Library: Copy and Paste | AlBaraa Mahmoud</title>
+<meta name="description" content="Free After Effects expressions you can copy in one tap: UI animation, text, loops, bounce, wiggle, rigging and more. Each one comes with the steps to set it up and the reel that shows it working.">
+<link rel="canonical" href="https://albaraa-mahmoud.com/expressions/">
+<meta property="og:title" content="After Effects expressions library">
+<meta property="og:description" content="Copy-and-paste After Effects expressions with setup steps, from the motion tutorials by AlBaraa Mahmoud.">
+<meta property="og:url" content="https://albaraa-mahmoud.com/expressions/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://albaraa-mahmoud.com/portfolio_og_image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0d10">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../tools/tools.css">
+<style>
+.lib-bar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search{flex:1 1 280px;display:flex;align-items:center;gap:.55rem;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.15rem 1rem}
+.search:focus-within{border-color:var(--accent)}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;padding:.65rem 0;font-weight:600;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:.5rem .9rem;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .15s}
+.chips button:hover{color:var(--text)}
+.chips button.on{background:var(--accent-2);border-color:var(--accent-2);color:#0c0d10}
+.chips button span{opacity:.6;margin-left:.3rem;font-weight:600}
+.count{font-size:.8rem;color:var(--muted);margin:-.4rem 0 1rem}
+.xlist{display:grid;gap:1.2rem}
+.xcard{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:clamp(1.1rem,2.4vw,1.6rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(1rem,2.5vw,2rem);scroll-margin-top:84px;transition:border-color .25s}
+.xcard:target{border-color:var(--accent-2)}
+@media(max-width:860px){.xcard{grid-template-columns:1fr}}
+.xmeta{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.7rem}
+.tag{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .6rem;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.tag.cat{color:var(--accent-2);border-color:rgba(232,201,160,.35)}
+.xcard time{font-size:.78rem;color:var(--muted);margin-left:auto}
+.xcard h2{font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:-.025em;font-weight:800;line-height:1.15}
+.xcard h2 a:hover{color:var(--accent-2)}
+.xcard .sum{color:var(--muted);margin-top:.45rem;font-size:.95rem}
+.xsteps{list-style:none;counter-reset:s;margin-top:1rem;display:grid;gap:.45rem}
+.xsteps li{counter-increment:s;display:flex;gap:.65rem;font-size:.9rem;color:#d6d6db}
+.xsteps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);display:grid;place-items:center;font-size:.72rem;font-weight:800;color:var(--accent-2);margin-top:1px}
+.xsteps b{color:var(--text)}
+.xlinks{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
+.xcode{display:grid;gap:.8rem;align-content:start}
+.cblock{background:#08090b;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.cblock .chead{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem .55rem .5rem .9rem;border-bottom:1px solid var(--border);font-size:.76rem;color:var(--muted);font-weight:700}
+.cblock pre{margin:0;padding:.95rem 1rem;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.65;color:#e6e6ea;tab-size:2}
+.cblock pre .c{color:#7d7e87}
+.copy{border:1px solid var(--border);background:var(--surface-2);border-radius:999px;padding:.4rem .85rem;font-size:.78rem;font-weight:800;color:var(--text);cursor:pointer;transition:all .15s;min-width:72px}
+.copy:hover{border-color:var(--accent-2)}
+.copy.done{background:var(--accent);border-color:var(--accent);color:#0c0d10}
+.empty{background:var(--surface);border:1.5px dashed #3a3b44;border-radius:24px;padding:clamp(2rem,6vw,3.4rem);text-align:center}
+.empty b{display:block;font-size:1.25rem;font-weight:800;margin-bottom:.4rem}
+.empty p{color:var(--muted);max-width:46ch;margin:0 auto}
+.nores{display:none;color:var(--muted);text-align:center;padding:2rem 0}
+.nores.on{display:block}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "After Effects Expressions Library | AlBaraa Mahmoud",
+  "description": "Free After Effects expressions you can copy in one tap, with setup steps and the reel that shows each one working.",
+  "url": "https://albaraa-mahmoud.com/expressions/",
+  "inLanguage": "en",
+  "author": {"@type": "Person", "@id": "https://albaraa-mahmoud.com/#person", "name": "AlBaraa Mahmoud", "url": "https://albaraa-mahmoud.com/"}
+}
+</script>
+<!--LIB:LD:START--><!--LIB:LD:END-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://albaraa-mahmoud.com/"}, {"@type": "ListItem", "position": 2, "name": "Expressions library", "item": "https://albaraa-mahmoud.com/expressions/"}]}</script>
+</head>
+<body>
+<nav><div class="wrap nav-in">
+  <a href="../" class="logo">AM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="./" class="on">Expressions</a></li>
+    <li class="hide-sm"><a href="../tools/">Free tools</a></li>
+    <li class="hide-sm"><a href="../#work">Work</a></li>
+    <li><a href="../#hire" class="btn btn-primary btn-sm">Hire me</a></li>
+  </ul>
+</div></nav>
+<main class="wrap">
+  <header class="t-hero">
+    <p class="crumb"><a href="../">Home</a> / Expressions library</p>
+    <p class="label"><b>After Effects</b> · copy and paste</p>
+    <h1 style="margin-top:.8rem;max-width:17ch">Expressions that <em>just work.</em></h1>
+    <p class="lede">Every expression from my tutorial reels, ready to copy in one tap. Each comes with the setup steps, so you can drop it into your own project in under a minute.</p>
+    <div class="pills"><span class="pill"><i></i>New ones every week</span><span class="pill">One tap to copy</span></div>
+  </header>
+
+  <!--LIB:BODY:START--><div class="empty" id="empty"><b>The first expression lands with the next reel.</b><p>Each code goes up here as soon as its tutorial is out. Come back soon, or follow along so you don't miss one.</p></div><!--LIB:BODY:END-->
+
+  <section class="sec">
+    <h2>How to use an expression</h2>
+    <ol class="steps">
+      <li><b>Find the property</b><p>Open the layer, then the property the expression is for, like Position or Scale.</p></li>
+      <li><b>Alt + Click the stopwatch</b><p>On a Mac it's Option + Click. A text field opens on the timeline.</p></li>
+      <li><b>Paste and tweak</b><p>Paste the code, click outside the field, then change the numbers at the top to fit your design.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Questions</h2>
+    <details><summary>Which After Effects version do I need?</summary><p>They're written for the JavaScript expression engine, the default since After Effects 2019. In older versions, switch the engine in File &gt; Project Settings &gt; Expressions.</p></details>
+    <details><summary>The expression shows an error. What now?</summary><p>Check the property matches the one named on the card, and that any layer or control it points to exists with the same name. Effects named in the code, like a Slider Control, have to be added first.</p></details>
+    <details><summary>Will it work in a Lottie for web or apps?</summary><p>Most Lottie players don't run expressions. Select the property and use Animation &gt; Keyframe Assistant &gt; Convert Expression to Keyframes before you export.</p></details>
+  </section>
+
+  <div class="hire">
+    <div><h3>Need motion for your product or ads?</h3><p>I make UI animation, motion graphics and performance video ads, from concept to final files.</p></div>
+    <a href="../#hire" class="btn btn-primary">Hire me →</a>
+  </div>
+
+  <footer><span>© 2026 AlBaraa Mahmoud</span><span><a href="../tools/">Free tools</a> · <a href="../">Back to the portfolio</a></span></footer>
+</main>
+<script>
+(function(){
+  var list=document.getElementById('xlist');
+  // copy buttons
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.copy');if(!b)return;
+    var pre=document.getElementById(b.getAttribute('data-for'));if(!pre)return;
+    var txt=pre.textContent;
+    function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done')},1600)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(ok,fallback)}else{fallback()}
+    function fallback(){var t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(_){}document.body.removeChild(t)}
+  });
+  if(!list)return;
+  var cards=[].slice.call(list.querySelectorAll('.xcard'));
+  var q=document.getElementById('q'),chips=document.getElementById('chips'),count=document.getElementById('count'),nores=document.getElementById('nores');
+  var cat='all';
+  function apply(){
+    var s=(q.value||'').trim().toLowerCase(),n=0;
+    cards.forEach(function(c){
+      var show=(cat==='all'||c.getAttribute('data-cat')===cat)&&(!s||c.getAttribute('data-search').indexOf(s)>-1);
+      c.hidden=!show;if(show)n++;
+    });
+    count.textContent=n+(n===1?' expression':' expressions');
+    nores.classList.toggle('on',n===0);
+  }
+  q.addEventListener('input',apply);
+  chips.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    cat=b.getAttribute('data-cat');
+    [].forEach.call(chips.children,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
