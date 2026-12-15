@@ -47,6 +47,11 @@
 .art-lot .bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:42%;border-radius:999px;background:#0c0d10}
 @keyframes lotb{from{transform:translateY(-34px)}to{transform:translateY(14px) scale(1.12,.88)}}
 @media(prefers-reduced-motion:reduce){.art-lot .ball{animation:none}}
+.xband{margin-top:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:1.4rem 1.5rem;transition:border-color .25s,transform .25s}
+.xband:hover{border-color:var(--accent-2);transform:translateY(-3px)}
+.xband h3{font-size:1.4rem;letter-spacing:-.02em;font-weight:800;margin:.4rem 0 .2rem}
+.xband p{color:var(--muted);font-size:.94rem}
+.xband .more{color:var(--accent-2);font-weight:700;font-size:.9rem}
 </style>
 <script type="application/ld+json">
 {
@@ -107,6 +112,11 @@
       <div class="txt"><span class="label">.json · .lottie</span><h2>Lottie previewer and checker</h2><p>Play and scrub a Lottie on any background, and catch missing images, expressions and effects before you hand it off.</p><div class="more">Check your Lottie →</div></div>
     </a>
   </div>
+
+  <a class="xband" href="../expressions/">
+    <div><span class="label"><b>New</b> · After Effects</span><h3>Expressions library</h3><p>Every expression from my tutorial reels, with setup steps and one-tap copy.</p></div>
+    <span class="more">Browse the expressions →</span>
+  </a>
 
   <div class="hire">
     <div><h3>Need the ad itself?</h3><p>I make motion graphics and performance video ads for Meta, TikTok and YouTube, from concept to final files.</p></div>
