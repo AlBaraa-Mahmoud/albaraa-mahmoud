@@ -1,0 +1,24 @@
+[
+ {
+  "id": "ui-stagger",
+  "config": "05-ui-stagger",
+  "title": "UI list stagger in one line",
+  "category": "UI animation",
+  "summary": "No offsetting layers by hand.",
+  "layer": "Card",
+  "property": "Position",
+  "steps": [
+   "*Alt + Click* the Position stopwatch",
+   "Delay it by the layer *index*",
+   "*0.12* s between cards",
+   "*Ctrl + D* to duplicate the card"
+  ],
+  "codes": [
+   {
+    "property": "Position",
+    "code": "// Each card starts a little later\ndelay = 0.12;   // seconds between cards\ngap = 140;      // px between cards\ni = index - 1;\np = valueAtTime(time - i * delay);\n[p[0], p[1] + i * gap];\n\n// Ctrl + D: each copy waits\n// and drops into the list."
+   }
+  ],
+  "posted": "2026-12-17"
+ }
+]
